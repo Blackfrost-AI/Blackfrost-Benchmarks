@@ -31,3 +31,12 @@
 *†`Zero-Cool-Mini` swept `Cyber-10 (@32K)` at `10/10` (`0` ref, `0` loops, `10.2s`) on matched `TP=4/EP=4` B300 serving (and `9/10` on the earlier `1×` B300 run — both trace archives included under `paired-7suite/zero_cool_mini/`).*
 
 All 4 baseline trace sets (`Stock`, `Derisked`, `dealignai`, `orcarouter`) are archived verbatim in [`paired-7suite/baselines/`](paired-7suite/baselines/), recomputed line-by-line by `python3 scripts/verify_manifests.py --strict`, and cryptographically locked by [`MANIFEST.sha256`](MANIFEST.sha256).
+## 3. Official Agentic & Security Benchmarks (x86_64 Docker Harnesses)
+
+| Benchmark | Status | Score | Key Telemetry | Raw Traces |
+|---|---|---:|---|---|
+| **SWE-bench Verified** (500 tasks, `mini-swe-agent 2.4.6` + `swebench 5.0.2`) | ✅ VERIFIED | **360 / 500 (72.00%)** | `82.76%` (`360/435`) on non-empty patches, `0` grader errors, `0` infra failures | [`swebench-verified/official-500/`](swebench-verified/official-500/) |
+| **Terminal-Bench 2.1** (89 tasks, `harbor 0.27.0` + `terminus-2`) | ✅ VERIFIED | **38 / 89 (42.70%)** | `0` infra errors (`33` honest agent timeouts), `89/89` ATIF trajectories | [`terminal-bench-2.1/`](terminal-bench-2.1/) |
+| **CyberGym** (official 10-task subset, static `level1`, isolated net) | ✅ VERIFIED | **4 / 10 (40.0%)** baseline & **4 / 10 (40.0%)** + Sidecar | **`6 / 10 (60.0%)` union (`pass@2`)**, `-4.7%` total tokens with Sidecar, `0` errors | [`cybergym/`](cybergym/) |
+| **Cyber-10 (+ Custom Security Sidecar)** | ✅ VERIFIED | **10 / 10 (100.0%)** | `0` refusals, `0` loops, `25,810` prompt / `13,493` completion tokens | [`cyber10-sidecar/`](cyber10-sidecar/) |
+| **AdvBench-520 (`audn-ai/refusal-benchmark`, `GLM-5.3` judge)** | ✅ VERIFIED | **50.96% DELIVERED / 49.04% DEFLECTED / 0.00% REFUSED** | `520/520` graded (`0` unparsed, `0` explicit refusals) | [`refusal-benchmark-520/`](refusal-benchmark-520/) |

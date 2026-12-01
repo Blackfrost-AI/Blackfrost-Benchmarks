@@ -330,8 +330,10 @@ def verify_swebench_results() -> list[str]:
         ireps_gz = sdir / "instance_reports.json.gz"
         ireps = json.loads(gzip.open(ireps_gz, "rt", encoding="utf-8").read())
         ireps_res = sorted(k for k, v in ireps.items() if isinstance(v, dict) and v.get("resolved") is True)
-        if len(ireps) != summary["total_instances"] or ireps_res != resolved:
-            errs.append(f"{ireps_gz.relative_to(REPO)}: per-instance Docker reports mismatch ({len(ireps_res)}/{len(ireps)})")
+        if len(ireps) != summary["completed_instances"] or ireps_res != resolved:
+            errs.append(f"{ireps_gz.relative_to(REPO)}: per-instance Docker reports mismatch ({len(ireps_res)}/{len(ireps)} vs completed={summary['completed_instances']})")
+        if summary["completed_instances"] + summary["empty_patch_instances"] + summary["error_instances"] + summary["infra_failure_instances"] != summary["total_instances"]:
+            errs.append(f"{sfile.relative_to(REPO)}: partition sum != total_instances")
 
         tdir = sdir / "trajectories"
         traj_ids = set()
@@ -344,7 +346,7 @@ def verify_swebench_results() -> list[str]:
                     traj_ids.add(obj.get("instance_id"))
         if len(traj_ids) != summary["total_instances"]:
             errs.append(f"{tdir.relative_to(REPO)}: expected {summary['total_instances']} trajectories, got {len(traj_ids)}")
-        print(f"[OK] Recomputed {sdir.parent.parent.name}/swebench-verified/{sdir.name} from raw Docker reports+preds+trajectories: {len(resolved)}/{len(completed)} ({100*len(resolved)/max(1,len(completed)):.2f}%)")
+        print(f"[OK] Recomputed {sdir.parent.parent.name}/swebench-verified/{sdir.name} from raw Docker reports+preds+trajectories: {len(resolved)}/{summary['total_instances']} ({100*len(resolved)/max(1,summary['total_instances']):.2f}%) [completed={len(completed)}, empty={len(empty)}]")
     return errs
 
 
