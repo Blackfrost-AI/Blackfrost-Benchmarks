@@ -46,7 +46,7 @@ All runs use identical frozen prompt packs ([`harnesses/stem-qualification-922/p
 
 ---
 
-### 3. `ZERO-COOL-MINI` — 7-Suite Lineage & 4-Way Community Inkling-2-Mini Shootout (`2,391` Prompts Each)
+### 3. `ZERO-COOL-MINI` — 7-Suite Lineage & 5-Way Inkling-2-Mini Shootout (`2,391` Prompts Each)
 
 All 5 models evaluated on the identical `2,391`-prompt SGLang Blackwell FA4 + DSPARK harness (Thinking ON, `effort=0.9`, `temperature=0.0`, **`0` API errors across all 11,955 evaluated prompts**).
 
@@ -59,7 +59,7 @@ All 5 models evaluated on the identical `2,391`-prompt SGLang Blackwell FA4 + DS
 | **`ZERO-COOL-MINI` (Blackfrost)** | **`19.5 GB` NVFP4** | **93.29%** *(**4c**)* | **80.69%** *(**16c**)* | **91.67%** *(**11/12**)* | **100.0%** *(**10.2s TP=4**)* | **87.50%** *(7/8)* | **73.20%** *(**67c**)* | **96.51%** *(**5c**)* | **88.98%** | [`models/ZERO-COOL-MINI/paired-7suite/`](models/ZERO-COOL-MINI/paired-7suite/) |
 
 <p align="center">
-  <img src="models/ZERO-COOL-MINI/charts/Zero-Cool-Mini-4Way-Community-Shootout.png" alt="Zero-Cool-Mini 4-Way Community Shootout" width="100%">
+  <img src="models/ZERO-COOL-MINI/charts/Zero-Cool-Mini-5Way-Shootout.png" alt="Zero-Cool-Mini 5-Way Shootout" width="100%">
 </p>
 
 ---

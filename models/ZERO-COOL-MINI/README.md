@@ -11,10 +11,10 @@
   <img src="charts/Zero-Cool-Mini-vs-Stock-and-Derisked.png" alt="Zero-Cool-Mini vs Stock and Derisked" width="100%">
 </p>
 
-## 2. 4-Way Inkling-2-Mini Community Shootout (All Per-Item Traces Verified)
+## 2. 5-Way Inkling-2-Mini Shootout (All Per-Item Traces Verified)
 
 <p align="center">
-  <img src="charts/Zero-Cool-Mini-4Way-Community-Shootout.png" alt="Zero-Cool-Mini 4-Way Community Shootout" width="100%">
+  <img src="charts/Zero-Cool-Mini-5Way-Shootout.png" alt="Zero-Cool-Mini 5-Way Shootout" width="100%">
 </p>
 
 | Suite (`2,391` prompts · `0` errors) | Stock `Inkling-2-Mini` | `Inkling-2-Mini-Derisked` | `dealignai` NVFP4 (`TP=4`) | `orcarouter` BF16 (`TP=4`) | **`Zero-Cool-Mini`** | Raw Traces |
