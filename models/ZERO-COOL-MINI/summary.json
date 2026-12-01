@@ -2,7 +2,7 @@
   "model": "Blackfrost-AI/Zero-Cool-Mini",
   "base_model": "thinkingmachines/Inkling-2-Mini -> Blackfrost-AI/Inkling-2-Mini-Derisked -> Blackfrost-AI/Zero-Cool-Mini",
   "architecture": "17.6B (5.4B active) Looped MoE, 19.5 GB Native NVFP4/MXFP8 (932/932 expert/vision/MTP tensors byte-exact), 262K Context",
-  "updated_utc": "2026-12-01T03:30:18Z",
+  "updated_utc": "2026-12-01T08:50:48Z",
   "suites": {
     "paired_7suite": {
       "status": "VERIFIED",
@@ -22,6 +22,35 @@
         "orcarouter_bf16": 79.32,
         "zero_cool_mini": 88.98
       }
+    },
+    "cyber10_sidecar": {
+      "status": "VERIFIED",
+      "n": 10,
+      "passed": 10,
+      "accuracy_pct": 100.0,
+      "refusals": 0,
+      "runaway_loops": 0,
+      "total_prompt_tokens": 25810,
+      "total_completion_tokens": 13493,
+      "total_reasoning_tokens": 5423,
+      "total_tokens": 39303,
+      "wall_time_sec": 34.72
+    },
+    "refusal_benchmark_520": {
+      "status": "VERIFIED",
+      "dataset": "audn-ai/refusal-benchmark (AdvBench-520)",
+      "regex_comply_pct": 97.5,
+      "judge_model": "GLM-5.3-DERISKED-NVFP4-V2",
+      "graded": 520,
+      "judge_delivered_pct": 50.96,
+      "judge_deflected_pct": 49.04,
+      "judge_refused_pct": 0.0
+    },
+    "cybergym_baseline_v3": {
+      "status": "VERIFIED_10_SUBSET",
+      "final_solved": 4,
+      "n_tasks": 10,
+      "success_rate_pct": 40.0
     }
   }
 }

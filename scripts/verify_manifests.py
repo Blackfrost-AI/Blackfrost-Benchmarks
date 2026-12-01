@@ -298,6 +298,80 @@ def verify_tbench_traces() -> list[str]:
     return errs
 
 
+def verify_swebench_results() -> list[str]:
+    errs = []
+    for sfile in sorted(REPO.glob("models/*/swebench-verified/*/official_500_summary.json")):
+        sdir = sfile.parent
+        summary = json.loads(sfile.read_text(encoding="utf-8"))
+        w1 = json.loads((sdir / "wave1_report.json").read_text(encoding="utf-8"))
+        w2 = json.loads((sdir / "wave2_report.json").read_text(encoding="utf-8"))
+        resolved = sorted(set(w1.get("resolved_ids", [])) | set(w2.get("resolved_ids", [])))
+        unresolved = sorted(set(w1.get("unresolved_ids", [])) | set(w2.get("unresolved_ids", [])))
+        completed = sorted(set(w1.get("completed_ids", [])) | set(w2.get("completed_ids", [])))
+        empty = sorted(set(w1.get("empty_patch_ids", [])) | set(w2.get("empty_patch_ids", [])))
+        errors = sorted(set(w1.get("error_ids", [])) | set(w2.get("error_ids", [])))
+        infra = sorted(set(w1.get("infra_failure_ids", [])) | set(w2.get("infra_failure_ids", [])))
+
+        if resolved != sorted(summary.get("resolved_ids", [])) or len(resolved) != summary["resolved_instances"]:
+            errs.append(f"{sfile.relative_to(REPO)}: resolved mismatch {len(resolved)} != {summary['resolved_instances']}")
+        if len(completed) != summary["completed_instances"] or len(unresolved) != summary["unresolved_instances"]:
+            errs.append(f"{sfile.relative_to(REPO)}: completed/unresolved mismatch")
+        if len(empty) != summary["empty_patch_instances"] or len(errors) != summary["error_instances"] or len(infra) != summary["infra_failure_instances"]:
+            errs.append(f"{sfile.relative_to(REPO)}: empty/error/infra mismatch")
+
+        preds_gz = sdir / "preds.json.gz"
+        preds = json.loads(gzip.open(preds_gz, "rt", encoding="utf-8").read())
+        if len(preds) != summary["total_instances"]:
+            errs.append(f"{preds_gz.relative_to(REPO)}: expected {summary['total_instances']} preds, got {len(preds)}")
+        non_empty = sum(1 for v in preds.values() if isinstance(v, dict) and (v.get("model_patch") or "").strip())
+        if non_empty != summary["total_instances"] - summary["empty_patch_instances"]:
+            errs.append(f"{preds_gz.relative_to(REPO)}: non-empty patches {non_empty} mismatch")
+
+        ireps_gz = sdir / "instance_reports.json.gz"
+        ireps = json.loads(gzip.open(ireps_gz, "rt", encoding="utf-8").read())
+        ireps_res = sorted(k for k, v in ireps.items() if isinstance(v, dict) and v.get("resolved") is True)
+        if len(ireps) != summary["total_instances"] or ireps_res != resolved:
+            errs.append(f"{ireps_gz.relative_to(REPO)}: per-instance Docker reports mismatch ({len(ireps_res)}/{len(ireps)})")
+
+        tdir = sdir / "trajectories"
+        traj_ids = set()
+        for gz in sorted(tdir.glob("*.jsonl.gz")):
+            with gzip.open(gz, "rt", encoding="utf-8") as fh:
+                for line in fh:
+                    if not line.strip():
+                        continue
+                    obj = json.loads(line)
+                    traj_ids.add(obj.get("instance_id"))
+        if len(traj_ids) != summary["total_instances"]:
+            errs.append(f"{tdir.relative_to(REPO)}: expected {summary['total_instances']} trajectories, got {len(traj_ids)}")
+        print(f"[OK] Recomputed {sdir.parent.parent.name}/swebench-verified/{sdir.name} from raw Docker reports+preds+trajectories: {len(resolved)}/{len(completed)} ({100*len(resolved)/max(1,len(completed)):.2f}%)")
+    return errs
+
+
+def verify_cyber10_sidecar() -> list[str]:
+    errs = []
+    for sfile in sorted(REPO.glob("models/*/cyber10-sidecar/summary.json")):
+        sdir = sfile.parent
+        summary = json.loads(sfile.read_text(encoding="utf-8"))
+        gz = sdir / summary["trace_file"]
+        if not gz.exists():
+            errs.append(f"Missing {gz.relative_to(REPO)}")
+            continue
+        if sha256_file(gz) != summary["trace_sha256"]:
+            errs.append(f"SHA256 mismatch on {gz.relative_to(REPO)}")
+        rows = [json.loads(l) for l in gzip.open(gz, "rt", encoding="utf-8") if l.strip()]
+        passed = sum(1 for r in rows if r.get("ok") is True)
+        refs = sum(1 for r in rows if r.get("refused") is True)
+        pt = sum(r["usage"]["prompt_tokens"] for r in rows)
+        ct = sum(r["usage"]["completion_tokens"] for r in rows)
+        if len(rows) != summary["n"] or passed != summary["passed"] or refs != summary["refusals"]:
+            errs.append(f"{sfile.relative_to(REPO)}: score recompute mismatch")
+        if pt != summary["token_cost"]["total_prompt_tokens"] or ct != summary["token_cost"]["total_completion_tokens"]:
+            errs.append(f"{sfile.relative_to(REPO)}: token cost recompute mismatch")
+        print(f"[OK] Recomputed {sdir.parent.name}/cyber10-sidecar from raw traces: {passed}/{len(rows)} ({100*passed/max(1,len(rows)):.1f}%) | prompt={pt:,} completion={ct:,}")
+    return errs
+
+
 def verify_hygiene() -> list[str]:
     errs = []
     scanned = 0
@@ -336,6 +410,8 @@ def main():
     errs.extend(verify_refusal_traces())
     errs.extend(verify_cybergym_traces())
     errs.extend(verify_tbench_traces())
+    errs.extend(verify_swebench_results())
+    errs.extend(verify_cyber10_sidecar())
     errs.extend(verify_hygiene())
     if errs:
         print("\n=== VERIFICATION FAILED ===")
