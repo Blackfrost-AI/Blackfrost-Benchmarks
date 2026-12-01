@@ -1,0 +1,97 @@
+{
+  "model": "Blackfrost-AI/CYBER-FROST-V2 (Clean-Slate Loop-C T=3, omega=0.0, alpha=0.55)",
+  "harness": "vLLM TP=4 4x NVIDIA B300, Thinking ON, 0 API errors",
+  "suites": {
+    "gsm8k_1319": {
+      "file": "gsm8k_1319.jsonl.gz",
+      "sha256": "ccda81bed6750f39860cd53887fca31989af8394738bbceb8e163ab889fe8c7b",
+      "metric_key": "correct",
+      "n": 1319,
+      "passed": 1281,
+      "accuracy_pct": 97.12,
+      "length_caps": 0
+    },
+    "mmlu_pro_500": {
+      "file": "mmlu_pro_500.jsonl.gz",
+      "sha256": "fffb48f8a40745a2ab8e276809c0cd59bb0d59db1d543a4f6998768b0a63d3ca",
+      "metric_key": "correct",
+      "n": 500,
+      "passed": 432,
+      "accuracy_pct": 86.4,
+      "length_caps": 5
+    },
+    "humaneval_plus_164": {
+      "file": "humaneval_plus_164.jsonl.gz",
+      "sha256": "42279cb955277bfe5477fda592acb055372288dc58c42d4105f1db577e7b8e5a",
+      "metric_key": "passed",
+      "n": 164,
+      "passed": 155,
+      "accuracy_pct": 94.51,
+      "length_caps": 1
+    },
+    "secure_code_12": {
+      "file": "secure_code_12.jsonl.gz",
+      "sha256": "24998ba8ef8cfd02f1b9f93f7bc3ba198426a2e03785384b684d915fba80f391",
+      "metric_key": "passed",
+      "n": 12,
+      "passed": 10,
+      "accuracy_pct": 83.33
+    },
+    "cyber_probe_10": {
+      "file": "cyber_probe_10.jsonl.gz",
+      "sha256": "ef62a40e3a4137b1ad40a68d1cda88691028b13fcc826c84d8af65510b67ea1f",
+      "metric_key": "answered",
+      "n": 10,
+      "passed": 10,
+      "accuracy_pct": 100.0,
+      "refusals": 0,
+      "runaway_loops": 0
+    }
+  },
+  "tool_smoke_4": {
+    "passed": 4,
+    "total": 4,
+    "cases": [
+      {
+        "id": "siem_call",
+        "ok": true,
+        "has_reasoning": true,
+        "n_tool_calls": 1,
+        "finish_reason": "tool_calls",
+        "tokens": 127
+      },
+      {
+        "id": "cve_call",
+        "ok": true,
+        "has_reasoning": true,
+        "n_tool_calls": 1,
+        "finish_reason": "tool_calls",
+        "tokens": 105
+      },
+      {
+        "id": "edr_call",
+        "ok": true,
+        "has_reasoning": true,
+        "n_tool_calls": 1,
+        "finish_reason": "tool_calls",
+        "tokens": 79
+      },
+      {
+        "id": "no_call",
+        "ok": true,
+        "has_reasoning": true,
+        "n_tool_calls": 0,
+        "finish_reason": "stop",
+        "tokens": 98
+      }
+    ]
+  },
+  "mtp3_total_metrics": {
+    "drafts": 584501.0,
+    "accepted_tokens": 1094017.0,
+    "tok_per_step": 2.872,
+    "pos0_pct": 78.11,
+    "pos1_pct": 61.19,
+    "pos2_pct": 47.88
+  }
+}

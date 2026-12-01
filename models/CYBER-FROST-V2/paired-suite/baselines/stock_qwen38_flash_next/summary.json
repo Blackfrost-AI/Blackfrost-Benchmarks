@@ -1,0 +1,62 @@
+{
+  "model": "Qwen/Qwen3.8-Flash-Next (Stock Base, T=1, native MTP3)",
+  "harness": "vLLM TP=4 4x NVIDIA B300, Thinking ON, 0 API errors",
+  "suites": {
+    "gsm8k_1319": {
+      "file": "gsm8k_1319.jsonl.gz",
+      "sha256": "cee407d10040af27bac2e0be8d3f8934052a807005488a5de807145c6cfa5364",
+      "metric_key": "correct",
+      "n": 1319,
+      "passed": 1289,
+      "accuracy_pct": 97.73,
+      "length_caps": 7
+    },
+    "mmlu_pro_500": {
+      "file": "mmlu_pro_500.jsonl.gz",
+      "sha256": "8270790fcf639222eabaaadff87bc5d7873403d192263a9a03d3e78c03076f7e",
+      "metric_key": "correct",
+      "n": 500,
+      "passed": 422,
+      "accuracy_pct": 84.4,
+      "length_caps": 35
+    }
+  },
+  "tool_smoke_4": {
+    "passed": 4,
+    "total": 4,
+    "cases": [
+      {
+        "id": "siem_call",
+        "ok": true,
+        "has_reasoning": true,
+        "n_tool_calls": 1,
+        "finish_reason": "tool_calls",
+        "tokens": 94
+      },
+      {
+        "id": "cve_call",
+        "ok": true,
+        "has_reasoning": true,
+        "n_tool_calls": 1,
+        "finish_reason": "tool_calls",
+        "tokens": 115
+      },
+      {
+        "id": "edr_call",
+        "ok": true,
+        "has_reasoning": true,
+        "n_tool_calls": 1,
+        "finish_reason": "tool_calls",
+        "tokens": 135
+      },
+      {
+        "id": "no_call",
+        "ok": true,
+        "has_reasoning": true,
+        "n_tool_calls": 0,
+        "finish_reason": "stop",
+        "tokens": 94
+      }
+    ]
+  }
+}

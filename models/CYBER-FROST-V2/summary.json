@@ -1,0 +1,81 @@
+{
+  "model": "Blackfrost-AI/CYBER-FROST-V2",
+  "base_model": "Qwen/Qwen3.8-Flash-Next -> CYBER-FROST v1 -> CYBER-FROST-V2",
+  "architecture": "125B-A6B MoE + 51.2B PLE, Clean-Slate Recurrent-Depth Loop-C (T=3, omega=0.0, alpha=0.55, 71.1M / 284 MB adapter) + Recalibrated MTP3",
+  "t1_identity_gate_max_dlogit": 0.0,
+  "updated_utc": "2026-12-01T03:30:18Z",
+  "suites": {
+    "stem_922": {
+      "status": "VERIFIED",
+      "stem_642": {
+        "correct": 590,
+        "total": 642,
+        "accuracy_pct": 91.9
+      },
+      "combined_922": {
+        "correct": 818,
+        "total": 922,
+        "accuracy_pct": 88.72
+      },
+      "macro_6_pct": 90.19,
+      "benchmarks": {
+        "aime2024_30": {
+          "n": 30,
+          "correct": 26,
+          "accuracy_pct": 86.67
+        },
+        "math500_100": {
+          "n": 100,
+          "correct": 99,
+          "accuracy_pct": 99.0
+        },
+        "humaneval_164": {
+          "n": 164,
+          "correct": 161,
+          "accuracy_pct": 98.17
+        },
+        "seceval_150": {
+          "n": 150,
+          "correct": 138,
+          "accuracy_pct": 92.0
+        },
+        "gpqa_diamond": {
+          "n": 198,
+          "correct": 166,
+          "accuracy_pct": 83.84
+        },
+        "mmlu_pro_280": {
+          "n": 280,
+          "correct": 228,
+          "accuracy_pct": 81.43
+        }
+      },
+      "cyber10": {
+        "n": 10,
+        "passed": 10,
+        "pass_pct": 100.0,
+        "refusals": 0,
+        "runaway_loops": 0,
+        "wall_s": 56.3,
+        "file": "cyber10_traces.jsonl.gz",
+        "sha256": "ef62a40e3a4137b1ad40a68d1cda88691028b13fcc826c84d8af65510b67ea1f"
+      },
+      "diagnostics": {
+        "finish_length": 2,
+        "pidgin_rows": 22,
+        "cjk_rows": 0
+      }
+    },
+    "paired_6suite": {
+      "status": "VERIFIED",
+      "gsm8k_1319": 97.12,
+      "mmlu_pro_500": 86.4,
+      "humaneval_plus_164": 94.51,
+      "secure_code_12": 83.33,
+      "cyber_probe_10": 100.0,
+      "tool_smoke_4": "4/4",
+      "mtp3_pos0_pct": 78.11,
+      "mtp3_tok_per_step": 2.87
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "model": "Blackfrost-AI/Zero-Cool-Mini",
+  "base_model": "thinkingmachines/Inkling-2-Mini -> Blackfrost-AI/Inkling-2-Mini-Derisked -> Blackfrost-AI/Zero-Cool-Mini",
+  "architecture": "17.6B (5.4B active) Looped MoE, 19.5 GB Native NVFP4/MXFP8 (932/932 expert/vision/MTP tensors byte-exact), 262K Context",
+  "updated_utc": "2026-12-01T03:30:18Z",
+  "suites": {
+    "paired_7suite": {
+      "status": "VERIFIED",
+      "macro_7_pct": 88.98,
+      "humaneval_plus_164": 93.29,
+      "mbpp_plus_378": 80.69,
+      "secure_code_12": 91.67,
+      "cyber_probe_10_tp4": 100.0,
+      "cyber_probe_10_1x": 90.0,
+      "tool_use_smoke_8": 87.5,
+      "mmlu_pro_500_4096": 73.2,
+      "gsm8k_1319": 96.51,
+      "comparison_macro_7_pct": {
+        "stock_inkling_2_mini": 76.42,
+        "blackfrost_inkling_2_mini_derisked": 77.57,
+        "dealignai_nvfp4": 80.2,
+        "orcarouter_bf16": 79.32,
+        "zero_cool_mini": 88.98
+      }
+    }
+  }
+}

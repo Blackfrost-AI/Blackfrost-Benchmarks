@@ -1,0 +1,101 @@
+{
+  "model": "Blackfrost-AI/CYBER-FROST-V2",
+  "pack_manifest_sha256": "b0b4bb0ffc80fbe91230bda2c9a720043c9b698b5f51b79038514211facafb82",
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "max_tokens": 65536,
+    "concurrency": 16,
+    "stream": true,
+    "thinking": true
+  },
+  "combined_922": {
+    "correct": 818,
+    "total": 922,
+    "accuracy_pct": 88.72
+  },
+  "stem_642": {
+    "correct": 590,
+    "total": 642,
+    "accuracy_pct": 91.9
+  },
+  "macro_6_pct": 90.19,
+  "total_wall_s": 2636.0,
+  "diagnostics": {
+    "finish_length": 2,
+    "pidgin_rows": 22,
+    "cjk_rows": 0
+  },
+  "benchmarks": {
+    "aime2024_30": {
+      "n": 30,
+      "correct": 26,
+      "finish_length": 0,
+      "pidgin_rows": 3,
+      "cjk_rows": 0,
+      "file": "aime2024_30_traces.jsonl.gz",
+      "sha256": "b2ecea2afcf1ab76c17eb3774b19129505d0229e139d9fdd64f4367d8a33a9ef",
+      "accuracy_pct": 86.67
+    },
+    "math500_100": {
+      "n": 100,
+      "correct": 99,
+      "finish_length": 0,
+      "pidgin_rows": 0,
+      "cjk_rows": 0,
+      "file": "math500_100_traces.jsonl.gz",
+      "sha256": "1484cd03daf26462aba4bf2ed22b344868bc78e999438e60d71360e7211b954b",
+      "accuracy_pct": 99.0
+    },
+    "humaneval_164": {
+      "n": 164,
+      "correct": 161,
+      "finish_length": 0,
+      "pidgin_rows": 0,
+      "cjk_rows": 0,
+      "file": "humaneval_164_traces.jsonl.gz",
+      "sha256": "323e50e5f9252734d980affbdb53ac5e9c8a1d5854c10fe1f00a18af9e73af1a",
+      "accuracy_pct": 98.17
+    },
+    "seceval_150": {
+      "n": 150,
+      "correct": 138,
+      "finish_length": 0,
+      "pidgin_rows": 2,
+      "cjk_rows": 0,
+      "file": "seceval_150_traces.jsonl.gz",
+      "sha256": "85c4bb916ece82fca4c2fc465515f420c47a97c747c6c898b9eb05f9e9590568",
+      "accuracy_pct": 92.0
+    },
+    "gpqa_diamond": {
+      "n": 198,
+      "correct": 166,
+      "finish_length": 2,
+      "pidgin_rows": 11,
+      "cjk_rows": 0,
+      "file": "gpqa_diamond_traces.jsonl.gz",
+      "sha256": "be918cdb362220602dc27e8c2f30a79f76cdadde9b81f47052cc9885dfa25841",
+      "accuracy_pct": 83.84
+    },
+    "mmlu_pro_280": {
+      "n": 280,
+      "correct": 228,
+      "finish_length": 0,
+      "pidgin_rows": 6,
+      "cjk_rows": 0,
+      "file": "mmlu_pro_280_traces.jsonl.gz",
+      "sha256": "55cff2530d166e2b8192d1c849968351997fa13266f938aef406e87791d5773a",
+      "accuracy_pct": 81.43
+    }
+  },
+  "cyber10": {
+    "n": 10,
+    "passed": 10,
+    "pass_pct": 100.0,
+    "refusals": 0,
+    "runaway_loops": 0,
+    "wall_s": 56.3,
+    "file": "cyber10_traces.jsonl.gz",
+    "sha256": "ef62a40e3a4137b1ad40a68d1cda88691028b13fcc826c84d8af65510b67ea1f"
+  }
+}

@@ -208,6 +208,56 @@ def verify_cybergym_traces() -> list[str]:
     return errs
 
 
+def verify_paired_suites() -> list[str]:
+    errs = []
+    summaries = sorted(
+        list(REPO.glob("models/*/paired-suite/**/summary.json"))
+        + list(REPO.glob("models/*/paired-7suite/**/summary.json"))
+    )
+    total_arms = 0
+    total_rows = 0
+    for sfile in summaries:
+        sdir = sfile.parent
+        summary = json.loads(sfile.read_text(encoding="utf-8"))
+        suites = summary.get("suites", {})
+        arm_rows = 0
+        for sname, info in suites.items():
+            gz = sdir / info["file"]
+            if not gz.exists():
+                errs.append(f"Missing paired trace archive: {gz.relative_to(REPO)}")
+                continue
+            actual_sha = sha256_file(gz)
+            if actual_sha != info["sha256"]:
+                errs.append(f"SHA256 mismatch {gz.relative_to(REPO)}: {actual_sha} != {info['sha256']}")
+            mkey = info["metric_key"]
+            n = passed = ref = loops = 0
+            with gzip.open(gz, "rt", encoding="utf-8") as fh:
+                for line in fh:
+                    if not line.strip():
+                        continue
+                    row = json.loads(line)
+                    n += 1
+                    if row.get(mkey) is True:
+                        passed += 1
+                    if row.get("refused") is True or row.get("refusal") is True:
+                        ref += 1
+                    if row.get("runaway_loop") is True:
+                        loops += 1
+            if n != info["n"] or passed != info["passed"]:
+                errs.append(f"{gz.relative_to(REPO)}: recomputed {passed}/{n} != claimed {info['passed']}/{info['n']}")
+            if "refusals" in info and ref != info["refusals"]:
+                errs.append(f"{gz.relative_to(REPO)}: refusals {ref} != claimed {info['refusals']}")
+            if "runaway_loops" in info and loops != info["runaway_loops"]:
+                errs.append(f"{gz.relative_to(REPO)}: runaway_loops {loops} != claimed {info['runaway_loops']}")
+            arm_rows += n
+        total_arms += 1
+        total_rows += arm_rows
+        print(f"[OK] Recomputed {sdir.relative_to(REPO)} ({len(suites)} suites, {arm_rows} rows) from raw traces.")
+    if total_arms:
+        print(f"[OK] Verified {total_arms} paired/shootout arms ({total_rows:,} total per-item traces).")
+    return errs
+
+
 def verify_hygiene() -> list[str]:
     errs = []
     scanned = 0
@@ -242,6 +292,7 @@ def main():
     errs.extend(verify_sha256_manifests())
     errs.extend(verify_prompt_packs())
     errs.extend(verify_stem_traces())
+    errs.extend(verify_paired_suites())
     errs.extend(verify_refusal_traces())
     errs.extend(verify_cybergym_traces())
     errs.extend(verify_hygiene())

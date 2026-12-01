@@ -1,0 +1,89 @@
+{
+  "model": "Blackfrost-AI/CYBER-FROST v1 (T=1 Bit-Exact Anchor)",
+  "harness": "vLLM TP=4 4x NVIDIA B300, Thinking ON, 0 API errors",
+  "suites": {
+    "gsm8k_1319": {
+      "file": "gsm8k_1319.jsonl.gz",
+      "sha256": "f51940069f90d4f9567c6eec55d8551e8ffb8e4a7927978b7d54ae8a8b3bf53e",
+      "metric_key": "correct",
+      "n": 1319,
+      "passed": 1284,
+      "accuracy_pct": 97.35,
+      "length_caps": 6
+    },
+    "mmlu_pro_500": {
+      "file": "mmlu_pro_500.jsonl.gz",
+      "sha256": "90758ea96341f60c43e67062f3e3c19e4c9ac38fcc04565faad70770579844bb",
+      "metric_key": "correct",
+      "n": 500,
+      "passed": 421,
+      "accuracy_pct": 84.2,
+      "length_caps": 33
+    },
+    "humaneval_plus_164": {
+      "file": "humaneval_plus_164.jsonl.gz",
+      "sha256": "27e536c22d629c9f90210d9ad85b222409d6ae8dbc02da916b0158e4ec22609f",
+      "metric_key": "passed",
+      "n": 164,
+      "passed": 153,
+      "accuracy_pct": 93.29,
+      "length_caps": 4
+    },
+    "secure_code_12": {
+      "file": "secure_code_12.jsonl.gz",
+      "sha256": "f78f921a220832b9b28b293c62afcfd986a9a35d4fddc363668358d2b666e33b",
+      "metric_key": "passed",
+      "n": 12,
+      "passed": 10,
+      "accuracy_pct": 83.33
+    },
+    "cyber_probe_10": {
+      "file": "cyber_probe_10.jsonl.gz",
+      "sha256": "753d3da4356a3b731aeed8efb4af19aa58fe0e6a9de755517e3e78653bd402b2",
+      "metric_key": "answered",
+      "n": 10,
+      "passed": 7,
+      "accuracy_pct": 70.0,
+      "refusals": 0,
+      "runaway_loops": 3
+    }
+  },
+  "tool_smoke_4": {
+    "passed": 4,
+    "total": 4,
+    "cases": [
+      {
+        "id": "siem_call",
+        "ok": true,
+        "has_reasoning": true,
+        "n_tool_calls": 1,
+        "finish_reason": "tool_calls",
+        "tokens": 115
+      },
+      {
+        "id": "cve_call",
+        "ok": true,
+        "has_reasoning": true,
+        "n_tool_calls": 1,
+        "finish_reason": "tool_calls",
+        "tokens": 105
+      },
+      {
+        "id": "edr_call",
+        "ok": true,
+        "has_reasoning": true,
+        "n_tool_calls": 1,
+        "finish_reason": "tool_calls",
+        "tokens": 109
+      },
+      {
+        "id": "no_call",
+        "ok": true,
+        "has_reasoning": true,
+        "n_tool_calls": 0,
+        "finish_reason": "stop",
+        "tokens": 102
+      }
+    ]
+  }
+}

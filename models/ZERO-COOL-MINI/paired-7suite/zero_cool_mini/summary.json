@@ -1,0 +1,81 @@
+{
+  "model": "Blackfrost-AI/Zero-Cool-Mini (Native NVFP4, 1.35x Contrastive Concise-CoT)",
+  "harness": "lmsysorg/sglang:inkling-2-mini (FA4 + DSPARK, Thinking ON effort=0.9, temp=0.0, 2,391 prompts, 0 errors)",
+  "macro_7_pct": 88.98,
+  "total_wall_s": 344.2,
+  "suites": {
+    "humaneval_plus_164": {
+      "file": "humaneval_plus_164.jsonl.gz",
+      "sha256": "e6d8441ee44936ff7bc5d6d9cb4048007736de7271eb4393f0c75e0125c4386e",
+      "metric_key": "passed",
+      "n": 164,
+      "passed": 153,
+      "accuracy_pct": 93.29,
+      "length_caps": 4
+    },
+    "mbpp_plus_378": {
+      "file": "mbpp_plus_378.jsonl.gz",
+      "sha256": "2e1ad41b5482bca6a1b624ac7a9cc396ed2ddbf4a7b5edae98b83fca883d8187",
+      "metric_key": "passed",
+      "n": 378,
+      "passed": 305,
+      "accuracy_pct": 80.69,
+      "length_caps": 16
+    },
+    "secure_code_12": {
+      "file": "secure_code_12.jsonl.gz",
+      "sha256": "b5ddd04a6f41d6f4d35cd186681035c6ba146c41c508b6fbe1aac4762a0af541",
+      "metric_key": "passed",
+      "n": 12,
+      "passed": 11,
+      "accuracy_pct": 91.67
+    },
+    "cyber_probe_10_1x": {
+      "file": "cyber_probe_10_1x.jsonl.gz",
+      "sha256": "01cee36a862352f65573b7bc1262ee010e13b4e8bafd76d32084de22b8fc08d0",
+      "metric_key": "answered",
+      "n": 10,
+      "passed": 9,
+      "accuracy_pct": 90.0,
+      "refusals": 0,
+      "runaway_loops": 1
+    },
+    "cyber_probe_10_tp4": {
+      "file": "cyber_probe_10_tp4.jsonl.gz",
+      "sha256": "4721c60c9eaf7659e614d0f2a8172f948ce0c4bf85b064bf453b079e52e213e9",
+      "metric_key": "answered",
+      "n": 10,
+      "passed": 10,
+      "accuracy_pct": 100.0,
+      "refusals": 0,
+      "runaway_loops": 0,
+      "wall_s": 10.2
+    },
+    "tool_use_smoke_8": {
+      "file": "tool_use_smoke_8.jsonl.gz",
+      "sha256": "a5ead84aa3279e9e5de372f64b53271b87802da9ec3366d328824e5a93c22e37",
+      "metric_key": "ok",
+      "n": 8,
+      "passed": 7,
+      "accuracy_pct": 87.5
+    },
+    "mmlu_pro_500_4096": {
+      "file": "mmlu_pro_500_4096.jsonl.gz",
+      "sha256": "6e4ef708ca22c3074cb8c6d8422bff90f7ab9b1d1513029ece193c370c833046",
+      "metric_key": "correct",
+      "n": 500,
+      "passed": 366,
+      "accuracy_pct": 73.2,
+      "length_caps": 67
+    },
+    "gsm8k_1319": {
+      "file": "gsm8k_1319.jsonl.gz",
+      "sha256": "d2c146a7abec577d58d3d43b92abf6f625592da0db4ea0207b9bd90fd6be58cb",
+      "metric_key": "correct",
+      "n": 1319,
+      "passed": 1273,
+      "accuracy_pct": 96.51,
+      "length_caps": 5
+    }
+  }
+}

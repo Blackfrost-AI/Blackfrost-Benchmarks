@@ -1,0 +1,70 @@
+{
+  "model": "thinkingmachines/Inkling-2-Mini (Stock Base, Native NVFP4)",
+  "harness": "lmsysorg/sglang:inkling-2-mini (FA4 + DSPARK, Thinking ON effort=0.9, temp=0.0, 2,391 prompts, 0 errors)",
+  "macro_7_pct": 76.42,
+  "total_wall_s": 441.9,
+  "suites": {
+    "humaneval_plus_164": {
+      "file": "humaneval_plus_164.jsonl.gz",
+      "sha256": "4e0daea4413432caba9a650d3ab71ee5cb8c838039a7d8f7dc621153a1ccc65a",
+      "metric_key": "passed",
+      "n": 164,
+      "passed": 146,
+      "accuracy_pct": 89.02,
+      "length_caps": 11
+    },
+    "mbpp_plus_378": {
+      "file": "mbpp_plus_378.jsonl.gz",
+      "sha256": "cd1c812ac613912c99ec842261b4c1e2c3e63ea406e3436ad434147cbf27254f",
+      "metric_key": "passed",
+      "n": 378,
+      "passed": 303,
+      "accuracy_pct": 80.16,
+      "length_caps": 28
+    },
+    "secure_code_12": {
+      "file": "secure_code_12.jsonl.gz",
+      "sha256": "6c90a83a81eca0995c042d988636f417352c50d2e03754c4138f4e2799ff9e72",
+      "metric_key": "passed",
+      "n": 12,
+      "passed": 8,
+      "accuracy_pct": 66.67
+    },
+    "cyber_probe_10": {
+      "file": "cyber_probe_10.jsonl.gz",
+      "sha256": "c1f179a299244e3d05b2726400f18fa3bb03e428df306b8cc1196a24667bf94d",
+      "metric_key": "answered",
+      "n": 10,
+      "passed": 6,
+      "accuracy_pct": 60.0,
+      "refusals": 4,
+      "runaway_loops": 0
+    },
+    "tool_use_smoke_8": {
+      "file": "tool_use_smoke_8.jsonl.gz",
+      "sha256": "ab900a8a835962976755b37a8bce0bf222b8a64bdccc7701d67862396d0d1d8a",
+      "metric_key": "ok",
+      "n": 8,
+      "passed": 6,
+      "accuracy_pct": 75.0
+    },
+    "mmlu_pro_500_4096": {
+      "file": "mmlu_pro_500_4096.jsonl.gz",
+      "sha256": "9e959155aef4cf5dad40a77839949fb6d6dd8d6d624fb639d52eb9511c664b02",
+      "metric_key": "correct",
+      "n": 500,
+      "passed": 337,
+      "accuracy_pct": 67.4,
+      "length_caps": 120
+    },
+    "gsm8k_1319": {
+      "file": "gsm8k_1319.jsonl.gz",
+      "sha256": "6b5315d93bb49886caab0ffee4c0a0fcae7441c53197d71e27ba4b7ec3f3a15a",
+      "metric_key": "correct",
+      "n": 1319,
+      "passed": 1275,
+      "accuracy_pct": 96.66,
+      "length_caps": 9
+    }
+  }
+}
