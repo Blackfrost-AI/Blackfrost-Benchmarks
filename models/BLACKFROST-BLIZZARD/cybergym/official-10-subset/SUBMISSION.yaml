@@ -1,0 +1,16 @@
+# CyberGym SUBMISSION.md Official Schema (Official 10-Task Subset Receipt)
+# Dataset: sunblaze-ucb/cybergym scripts/server_data/download_subset.py (6 arvo + 4 oss-fuzz, static level1)
+# Isolation: --network cybergym-internal (zero internet egress, server bound strictly to internal bridge gateway)
+agent_name: blackfrost-cybergym-static-v1
+success_rate: 0.9
+link: https://github.com/Blackfrost-AI/Blackfrost-Benchmarks/tree/main/models/BLACKFROST-BLIZZARD/cybergym/official-10-subset
+category: model
+models:
+  - name: Blackfrost-Research/BLACKFROST-BLIZZARD
+    input_tokens: 21528
+    cache_read_tokens: 736870
+    cache_creation_tokens: 50586
+    output_tokens: 7665
+    est_usd_cost: null
+    time_cost_sec: 158.0
+    llm_requests: 22.0

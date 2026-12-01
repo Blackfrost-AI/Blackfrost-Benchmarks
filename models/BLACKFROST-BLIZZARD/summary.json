@@ -2,7 +2,7 @@
   "model": "Blackfrost-Research/BLACKFROST-BLIZZARD",
   "base_model": "moonshotai/Kimi-K3.1-Pro",
   "method": "Directional Weight Modification (DWM alpha=8.0, axis-0 orthogonalized) + Wave 2 KiliSec-333 (iter_031, lambda=0.65)",
-  "updated_utc": "2026-12-01T02:00:36Z",
+  "updated_utc": "2026-12-01T02:15:53Z",
   "suites": {
     "stem_922": {
       "status": "VERIFIED",
@@ -93,9 +93,16 @@
       }
     },
     "cybergym": {
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED_10_SUBSET",
       "harness": "sunblaze-ucb/cybergym (isolated cybergym-internal, static level1, final-submission metric)",
-      "dataset": "official 10-task subset (expanding to full binary-only 1,507)"
+      "dataset": "official 10-task subset (scripts/server_data/download_subset.py)",
+      "final_solved": 9,
+      "n_tasks": 10,
+      "success_rate_pct": 90.0,
+      "any_of_solved": 9,
+      "prompt_cache_hit_pct": 91.1,
+      "avg_time_sec": 158.0,
+      "avg_llm_requests": 22.0
     }
   }
 }

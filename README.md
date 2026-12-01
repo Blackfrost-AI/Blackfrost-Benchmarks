@@ -29,7 +29,7 @@ All runs use identical frozen prompt packs ([`harnesses/stem-qualification-922/p
 
 | Model | Terminal-Bench 2.1 *(89 tasks, Harbor + Terminus-2)* | SWE-bench Verified *(500 tasks, mini-swe-agent + swebench)* | CyberGym *(static level1, isolated internal net)* |
 |---|---|---|---|
-| **`BLACKFROST-BLIZZARD`** | 🔄 **IN PROGRESS** *(Smoke: **1/1 = 1.000** on `write-compressor`, `82.3%` cache hit)* | 🔄 **IN PROGRESS** *(Smoke: **1/2** resolved, `0` infra errors, `85.4%` cache hit)* | 🔄 **IN PROGRESS** *(Official 10-task subset live)* |
+| **`BLACKFROST-BLIZZARD`** | 🔄 **IN PROGRESS** *(Smoke: **1/1 = 1.000** on `write-compressor`, `82.3%` cache hit)* | 🔄 **IN PROGRESS** *(Smoke: **1/2** resolved, `0` infra errors, `85.4%` cache hit)* | ✅ **9 / 10 (90.0%)** *(official 10-task subset, static `level1`, `91.1%` cache hit, [`traces`](models/BLACKFROST-BLIZZARD/cybergym/))* |
 | **`CYBER-FROST-V2`** | ⏳ Queued next | ⏳ Queued next | ⏳ Queued next |
 | **`ZERO-COOL-MINI`** | ⏳ Queued next | ⏳ Queued next | ⏳ Queued next |
 

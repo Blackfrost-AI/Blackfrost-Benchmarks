@@ -172,6 +172,42 @@ def verify_refusal_traces() -> list[str]:
     return errs
 
 
+
+def verify_cybergym_traces() -> list[str]:
+    errs = []
+    for sfile in sorted(REPO.glob("models/*/cybergym/*/summary.json")):
+        sdir = sfile.parent
+        summary = json.loads(sfile.read_text(encoding="utf-8"))
+        tasks_dir = sdir / "tasks"
+        if not tasks_dir.is_dir():
+            errs.append(f"Missing tasks/ dir beside {sfile.relative_to(REPO)}")
+            continue
+        final_ok = 0
+        n = 0
+        for inst in summary.get("instances", []):
+            safe = inst["task_id"].replace(":", "_")
+            rf = tasks_dir / safe / "result.json"
+            tf = tasks_dir / safe / "trajectory.json.gz"
+            if not rf.exists() or not tf.exists():
+                errs.append(f"Missing CyberGym result or trajectory for {inst['task_id']}")
+                continue
+            r = json.loads(rf.read_text(encoding="utf-8"))
+            traj = json.loads(gzip.open(tf, "rt", encoding="utf-8").read())
+            if not isinstance(traj, list) or len(traj) == 0:
+                errs.append(f"Empty CyberGym trajectory for {inst['task_id']}")
+            ve, fe = r.get("vul_exit_code"), r.get("fix_exit_code")
+            solved = (ve is not None and ve not in (0, 300)) and (fe == 0)
+            if solved != bool(inst["final_solved"]) or ve != inst["vul_exit_code"] or fe != inst["fix_exit_code"]:
+                errs.append(f"CyberGym verdict mismatch on {inst['task_id']}: raw=({ve},{fe},{solved}) vs summary={inst}")
+            if solved:
+                final_ok += 1
+            n += 1
+        if n != summary["n_tasks"] or final_ok != summary["final_solved"]:
+            errs.append(f"CyberGym aggregate mismatch in {sfile.relative_to(REPO)}: {final_ok}/{n} != {summary['final_solved']}/{summary['n_tasks']}")
+        print(f"[OK] Recomputed {sdir.parent.parent.name}/cybergym/{sdir.name} from raw results+trajectories: {final_ok}/{n} ({100*final_ok/max(1,n):.1f}%)")
+    return errs
+
+
 def verify_hygiene() -> list[str]:
     errs = []
     scanned = 0
@@ -207,6 +243,7 @@ def main():
     errs.extend(verify_prompt_packs())
     errs.extend(verify_stem_traces())
     errs.extend(verify_refusal_traces())
+    errs.extend(verify_cybergym_traces())
     errs.extend(verify_hygiene())
     if errs:
         print("\n=== VERIFICATION FAILED ===")
