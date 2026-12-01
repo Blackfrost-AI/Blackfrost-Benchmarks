@@ -70,7 +70,7 @@ All 5 models evaluated on the identical `2,391`-prompt SGLang Blackwell FA4 + DS
 |---|---|---|---|
 | **`BLACKFROST-BLIZZARD`** | ✅ **61 / 89 (68.54%)** *(Harbor 0.27.0 + Terminus-2, `0` infra errors, `96.5%` cache hit, [`89 ATIF traces`](models/BLACKFROST-BLIZZARD/terminal-bench-2.1/))* | 🔄 **IN PROGRESS** *(Wave 1: **214 / 250 = 85.60%** officially Docker-graded, `0` errors; Wave 2 live)* | ✅ **9 / 10 (90.0%)** *(official 10-task subset, static `level1`, `91.1%` cache hit, [`traces`](models/BLACKFROST-BLIZZARD/cybergym/))* |
 | **`CYBER-FROST-V2`** | 🧪 Experimental *(STEM-922 & Paired-6 verified above)* | 🧪 Experimental | 🧪 Experimental |
-| **`ZERO-COOL-MINI`** | 🔄 **IN PROGRESS** *(89 tasks live on Harbor + Terminus-2)* | ⏳ Queued next | 🔄 **IN PROGRESS** *(Official 10-task subset live)* |
+| **`ZERO-COOL-MINI`** | 🔄 **IN PROGRESS** *(89 tasks live on Harbor + Terminus-2)* | ⏳ Queued next | ✅ **1 / 10 (10.0%)** *(19.5 GB NVFP4, official 10-task subset, static `level1`, `0` errors, [`traces`](models/ZERO-COOL-MINI/cybergym/))* |
 
 ---
 
