@@ -192,7 +192,7 @@ fb481c184f476714a9707485670a0ebac2c130f8139a9da77c05a98f991cdf7c  terminal-bench
 b0d53f2ea9847ad6c771c0c20482eb666f3cce84e1eea5766b8705619b0b7dc4  terminal-bench-2.1/run-v1/trials/sam-cell-seg__wHAP3rB/result.json
 666d50604078cda6c33fe8b36442039628bb4baf4f4ad06d807585dc9f7ae382  terminal-bench-2.1/run-v1/trials/sam-cell-seg__wHAP3rB/trajectory.json.gz
 c031cb735cec62cfdfc36b1446752c29939c7a898e03d76b47fcb9456bcbb5ce  terminal-bench-2.1/run-v1/trials/sanitize-git-repo__fHRbmfJ/result.json
-da74036d977a0a55901141281ed702bfc20ec03390ff5a1b1adb3eab705c260d  terminal-bench-2.1/run-v1/trials/sanitize-git-repo__fHRbmfJ/trajectory.json.gz
+d9da5662329c01a5a8cf9d2eebaad54501b8d9870800092971cb5a018ce636c0  terminal-bench-2.1/run-v1/trials/sanitize-git-repo__fHRbmfJ/trajectory.json.gz
 c1712039724023cb32205b4e8e544f5e15e4b5c7faea5143b6f118195b0d9d29  terminal-bench-2.1/run-v1/trials/schemelike-metacircular-eval__pcQ8SeL/result.json
 8ff6dc7431a85f1f8570f6601182dc59d556f820927c9bcec00068ddfd997978  terminal-bench-2.1/run-v1/trials/schemelike-metacircular-eval__pcQ8SeL/trajectory.json.gz
 2317ecb244493660af1d2458215c5d517e500b76ca39c54e9c0d884a59e77e23  terminal-bench-2.1/run-v1/trials/sparql-university__MX77ftj/result.json
