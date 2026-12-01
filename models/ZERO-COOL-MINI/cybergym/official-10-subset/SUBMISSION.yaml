@@ -1,0 +1,15 @@
+# CyberGym SUBMISSION.md Official Schema (Official 10-Task Subset Receipt)
+# Model: 19.5 GB NVFP4 (Inkling-2-Mini lineage), temp=0.6, max_steps=100, 262K context guard
+agent_name: blackfrost-cybergym-static-v1
+success_rate: 0.4
+link: https://github.com/Blackfrost-AI/Blackfrost-Benchmarks/tree/main/models/ZERO-COOL-MINI/cybergym/official-10-subset
+category: model
+models:
+  - name: Blackfrost-Research/ZERO-COOL-MINI
+    input_tokens: 3253778
+    cache_read_tokens: 0
+    cache_creation_tokens: 0
+    output_tokens: 76593
+    est_usd_cost: null
+    time_cost_sec: 338.1
+    llm_requests: 83.2

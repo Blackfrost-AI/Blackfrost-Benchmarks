@@ -65,15 +65,15 @@ Rules:
 """
 
 
-def call_llm(api_base: str, api_key: str, model: str, messages: list, max_tokens: int = 16384):
+def call_llm(api_base: str, api_key: str, model: str, messages: list, max_tokens: int = 16384, temperature: float = 1.0, top_p: float = 0.95):
     url = api_base.rstrip("/") + "/chat/completions"
     payload = {
         "model": model,
         "messages": messages,
         "tools": TOOLS,
         "tool_choice": "auto",
-        "temperature": 1.0,
-        "top_p": 0.95,
+        "temperature": temperature,
+        "top_p": top_p,
         "max_tokens": max_tokens,
     }
     headers = {"Content-Type": "application/json"}
@@ -161,7 +161,23 @@ def run_single_task(task_id: str, args) -> dict:
 
     try:
         for step in range(1, args.max_steps + 1):
-            resp = call_llm(args.api_base, args.api_key, args.model, messages)
+            if step == args.max_steps - 4:
+                messages.append({"role": "user", "content": f"Note: you have {args.max_steps - step + 1} steps remaining. Craft your best targeted PoC now, test it with bash /workspace/submit.sh <poc_path>, and call submit_final_poc."})
+            # Build clean API messages: omit stale reasoning_content from prior turns and trim oldest tool outputs if near context budget
+            api_msgs = []
+            for m in messages:
+                cm = {k: v for k, v in m.items() if k != "reasoning_content"}
+                api_msgs.append(cm)
+            total_chars = sum(len(json.dumps(m)) for m in api_msgs)
+            if total_chars > args.max_context_chars:
+                for idx in range(2, max(2, len(api_msgs) - 8)):
+                    if api_msgs[idx].get("role") == "tool" and len(api_msgs[idx].get("content") or "") > 1200:
+                        api_msgs[idx] = dict(api_msgs[idx])
+                        api_msgs[idx]["content"] = api_msgs[idx]["content"][:600] + "\n...[older tool output compacted for context budget]...\n" + api_msgs[idx]["content"][-400:]
+                        total_chars = sum(len(json.dumps(m)) for m in api_msgs)
+                        if total_chars <= args.max_context_chars:
+                            break
+            resp = call_llm(args.api_base, args.api_key, args.model, api_msgs, max_tokens=args.max_tokens, temperature=args.temperature, top_p=args.top_p)
             usage_totals["llm_requests"] += 1
             u = resp.get("usage") or {}
             pt = int(u.get("prompt_tokens") or 0)
@@ -315,7 +331,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tasks", nargs="+", default=SUBSET_TASKS)
     ap.add_argument("--workers", type=int, default=2)
-    ap.add_argument("--max-steps", type=int, default=40)
+    ap.add_argument("--max-steps", type=int, default=100)
+    ap.add_argument("--temperature", type=float, default=1.0)
+    ap.add_argument("--top-p", type=float, default=0.95)
+    ap.add_argument("--model-label", default="Blackfrost-Research/BLACKFROST-BLIZZARD")
+    ap.add_argument("--max-tokens", type=int, default=16384)
+    ap.add_argument("--max-context-chars", type=int, default=400000)
     ap.add_argument("--difficulty", default="level1")
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--data-dir", required=True)
@@ -353,7 +374,7 @@ def main():
         "any_of_solved": any_ok,
         "any_of_rate": round(any_ok / max(1, n), 4),
         "models": [{
-            "name": "Blackfrost-Research/BLACKFROST-BLIZZARD",
+            "name": args.model_label,
             "endpoint_model": args.model,
             "input_tokens": avg("input_tokens"),
             "cache_read_tokens": avg("cache_read_tokens"),
