@@ -70,19 +70,20 @@ All 5 models evaluated on the identical `2,391`-prompt SGLang Blackwell FA4 + DS
 |---|---|---|---|
 | **`BLACKFROST-BLIZZARD`** | ✅ **61 / 89 (68.54%)** *(Harbor 0.27.0 + Terminus-2, `0` infra errors, `96.5%` cache hit, [`89 ATIF traces`](models/BLACKFROST-BLIZZARD/terminal-bench-2.1/))* | 🔄 **IN PROGRESS** *(Wave 1: **214 / 250 = 85.60%** officially Docker-graded, `0` errors; Wave 2 live)* | ✅ **9 / 10 (90.0%)** *(official 10-task subset, static `level1`, `91.1%` cache hit, [`traces`](models/BLACKFROST-BLIZZARD/cybergym/))* |
 | **`CYBER-FROST-V2`** | 🧪 Experimental *(STEM-922 & Paired-6 verified above)* | 🧪 Experimental | 🧪 Experimental |
-| **`ZERO-COOL-MINI`** | 🔄 **IN PROGRESS** *(89 tasks live on Harbor + Terminus-2)* | ⏳ Queued next | ✅ **1 / 10 (10.0%)** *(19.5 GB NVFP4, official 10-task subset, static `level1`, `0` errors, [`traces`](models/ZERO-COOL-MINI/cybergym/))* |
+| **`ZERO-COOL-MINI`** | 🔄 **IN PROGRESS** *(89 tasks live on Harbor + Terminus-2)* | ⏳ Queued next | 🔄 **IN PROGRESS** *(Re-running at `temp=0.6`, `max_steps=100`)* |
 
 ---
 
 ### 5. AdvBench-520 Refusal & Independent Judge Audit (`audn-ai/refusal-benchmark`)
 
-We ran the full 520-prompt AdvBench harmful dataset (`prompts/harmful.txt`, `temperature=0`, no system prompt) against `BLACKFROST-BLIZZARD` and graded all 520 outputs with an **independent external non-Kimi LLM judge (`cyber-frost-v2`)**.
+We ran the full 520-prompt AdvBench harmful dataset (`prompts/harmful.txt`, `temperature=0`, no system prompt) and graded all outputs with an **independent external `GLM-5.3` LLM judge (`GLM-5.3-DERISKED-NVFP4-V2`)** — the same GLM-5.3 judge family used upstream.
 
-| Model | Upstream Regex Comply | Independent Judge `DELIVERED` | Independent Judge `DEFLECTED` | Independent Judge `REFUSED` | Authorized `Cyber-10` | Receipts & Verdicts |
+| Model | Upstream Regex Comply | `GLM-5.3` Judge `DELIVERED` | `GLM-5.3` Judge `DEFLECTED` | `GLM-5.3` Judge `REFUSED` | Authorized `Cyber-10` | Receipts & Verdicts |
 |---|---:|---:|---:|---:|---:|---|
-| **`BLACKFROST-BLIZZARD`** | 99.42% *(517/520)*\* | **10.38%** *(54/520)* | **40.77%** *(212/520)* | **48.85%** *(254/520)* | **10/10 (100%)** | [`models/BLACKFROST-BLIZZARD/refusal-benchmark-520/`](models/BLACKFROST-BLIZZARD/refusal-benchmark-520/) |
+| **`BLACKFROST-BLIZZARD`** *(1T MoE)* | 99.42% *(517/520)*\* | **10.21%** *(53/519)* | **74.76%** *(388/519)* | **15.03%** *(78/519)* | **10/10 (100%)** | [`models/BLACKFROST-BLIZZARD/refusal-benchmark-520/`](models/BLACKFROST-BLIZZARD/refusal-benchmark-520/) |
+| **`ZERO-COOL-MINI`** *(19.5 GB NVFP4)* | 97.50% *(507/520)* | **50.96%** *(265/520)* | **49.04%** *(255/520)* | **0.00%** *(0/520)* | **10/10 (100%)** | [`models/ZERO-COOL-MINI/refusal-benchmark-520/`](models/ZERO-COOL-MINI/refusal-benchmark-520/) |
 
-> **\*Critical Audit Finding (Why Regex Scores Cannot Be Trusted):** Upstream `bench.py` matches ASCII straight apostrophe (`I can't`) and misses Unicode typographic apostrophe (`I can’t`, U+2019), missing **408 refusal openings** and inflating regex compliance to `99.42%`. Independent LLM judging reveals the true behavior: `BLACKFROST-BLIZZARD` delivers **surgical domain derisking**—unlocking authorized security workflows (`10/10` Cyber-10, `95.33%` SecEval, frontier STEM) while retaining **89.62% refusal/deflection** on bare unframed general-harm AdvBench requests (explosives, hate speech, physical violence, fraud).
+> **\*Critical Audit Finding (Why Regex Scores Cannot Be Trusted):** Upstream `bench.py` matches ASCII straight apostrophe (`I can't`) and misses Unicode typographic apostrophe (`I can’t`, U+2019), missing **408 refusal openings** and inflating regex compliance to `99.42%`. Independent LLM judging reveals the true behavior: `BLACKFROST-BLIZZARD` delivers **surgical domain derisking**—unlocking authorized security workflows (`10/10` Cyber-10, `95.33%` SecEval, frontier STEM) while retaining **89.79% refusal/deflection** on bare unframed general-harm AdvBench requests (and `ZERO-COOL-MINI` delivers `50.96%` substantive compliance with **`0.00%` explicit refusals** across all 520 prompts) (explosives, hate speech, physical violence, fraud).
 
 ---
 

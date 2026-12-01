@@ -24,6 +24,7 @@ BANNED_PATTERNS = [
     ("internal_ip_3", re.compile(r"\b16\.112\.99\.36\b")),
     ("runner_ip", re.compile(r"\b34\.123\.53\.206\b")),
     ("wg_ip", re.compile(r"\b10\.80\.10\.\d+\b")),
+    ("mesh_ip", re.compile(r"\b10\.99\.\d+\.\d+\b")),
     ("local_mac_path", re.compile(r"/Users/craigmac")),
     ("local_vm_path", re.compile(r"/home/craigmac")),
     ("internal_root_path", re.compile(r"/root/ablagent")),
