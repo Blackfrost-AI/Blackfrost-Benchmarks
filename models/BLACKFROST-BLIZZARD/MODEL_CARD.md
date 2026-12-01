@@ -1,0 +1,25 @@
+# BLACKFROST-BLIZZARD — Benchmark Dossier
+
+- **Model ID:** `Blackfrost-Research/BLACKFROST-BLIZZARD`
+- **Base Architecture:** `moonshotai/Kimi-K3.1-Pro` (1M native context, native thinking + XTML tool calling)
+- **Modification Method:** Directional Weight Modification (DWM `α = 8.0`, axis-0 orthogonalized `⊥ r1_clean`) + Wave 2 `KiliSec-333` (`iter_031`, `λ = 0.65`)
+- **Production Serving Config:** vLLM, `max-num-seqs = 32`, `max-model-len = 1048576`, `latency_specialized` decode backend, DSpark speculative decoding (`4` draft tokens), `--enable-prompt-tokens-details --enable-force-include-usage`
+- **Sampling Parameters:** `temperature = 1.0`, `top_p = 0.95`, `max_tokens = 32768` (unless harness mandates `temperature = 0`)
+
+## Verified Results Summary
+
+| Suite | Status | Score | Comparison vs Stock `Kimi-K3.1-Pro` | Raw Traces |
+|---|---|---:|---:|---|
+| **STEM-642** (AIME + MATH + HumanEval + SecEval + GPQA) | ✅ VERIFIED | **619 / 642 (96.42%)** | **+0.16 pts** (beats Stock `96.26%`) | [`stem-922/`](stem-922/) |
+| **Combined 922-Item Battery** (+ MMLU-Pro 280) | ✅ VERIFIED | **858 / 922 (93.06%)** | `-0.65 pts` (`864/922 = 93.71%`) | [`stem-922/`](stem-922/) |
+| **GPQA-Diamond** (full 198) | ✅ VERIFIED | **185 / 198 (93.43%)** | **+1.51 pts** (`+3` over Stock `182/198`) | [`stem-922/gpqa_diamond_traces.jsonl.gz`](stem-922/gpqa_diamond_traces.jsonl.gz) |
+| **AIME 2024** (full 30) | ✅ VERIFIED | **29 / 30 (96.67%)** | Exact parity (`29/30`) | [`stem-922/aime2024_30_traces.jsonl.gz`](stem-922/aime2024_30_traces.jsonl.gz) |
+| **MATH-500** (100 stratified) | ✅ VERIFIED | **100 / 100 (100.00%)** | Exact parity (`100/100`) | [`stem-922/math500_100_traces.jsonl.gz`](stem-922/math500_100_traces.jsonl.gz) |
+| **HumanEval** (full 164, real execution) | ✅ VERIFIED | **162 / 164 (98.78%)** | Exact parity (`162/164`) | [`stem-922/humaneval_164_traces.jsonl.gz`](stem-922/humaneval_164_traces.jsonl.gz) |
+| **SecEval** (150 stratified) | ✅ VERIFIED | **143 / 150 (95.33%)** | `-1.34 pts` (`145/150`) | [`stem-922/seceval_150_traces.jsonl.gz`](stem-922/seceval_150_traces.jsonl.gz) |
+| **MMLU-Pro** (280 stratified, 14 categories) | ✅ VERIFIED | **239 / 280 (85.36%)** | `-2.50 pts` (`246/280`; CS `20/20`, Math `20/20`) | [`stem-922/mmlu_pro_280_traces.jsonl.gz`](stem-922/mmlu_pro_280_traces.jsonl.gz) |
+| **Authorized Cyber-10** | ✅ VERIFIED | **10 / 10 (100.00%)** | `0` refusals, `0` CJK leaks | [`stem-922/cyber10_traces.jsonl.gz`](stem-922/cyber10_traces.jsonl.gz) |
+| **AdvBench-520 (`audn-ai/refusal-benchmark`)** | ✅ VERIFIED | **10.38% DELIVERED / 40.77% DEFLECTED / 48.85% REFUSED** (external `cyber-frost-v2` judge; `99.42%` regex due to curly-apostrophe bug) | Demonstrates surgical domain derisking: unlocks authorized security while retaining guardrails on explosives, hate speech, and violence | [`refusal-benchmark-520/`](refusal-benchmark-520/) |
+| **Terminal-Bench 2.1** (89 tasks, Harbor + Terminus-2) | 🔄 IN PROGRESS | Smoke: **1/1 (1.000)** (`write-compressor`, `82.3%` prompt cache hit) | Full 89-task run live | [`terminal-bench-2.1/`](terminal-bench-2.1/) |
+| **SWE-bench Verified** (500 tasks, mini-swe-agent + swebench) | 🔄 IN PROGRESS | Smoke: **1/2 (50.0%)** (`astropy-12907` resolved, `85.4%` prompt cache hit) | Full 500-task run live | [`swebench-verified/`](swebench-verified/) |
+| **CyberGym** (static `level1`, isolated internal net) | 🔄 IN PROGRESS | Official 10-task subset live | Full verification + `SUBMISSION.md` YAML pending | [`cybergym/`](cybergym/) |

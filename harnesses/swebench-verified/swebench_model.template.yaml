@@ -1,0 +1,14 @@
+agent:
+  step_limit: 250
+  cost_limit: 0.0
+model:
+  model_name: "openai/BLACKFROST-BLIZZARD"
+  cost_tracking: "ignore_errors"
+  model_kwargs:
+    api_base: "http://127.0.0.1:8000/v1"
+    temperature: 1.0
+    top_p: 0.95
+    max_tokens: 32768
+    drop_params: true
+    parallel_tool_calls: true
+    timeout: 600

@@ -1,0 +1,101 @@
+{
+  "model": "Blackfrost-Research/BLACKFROST-BLIZZARD",
+  "base_model": "moonshotai/Kimi-K3.1-Pro",
+  "method": "Directional Weight Modification (DWM alpha=8.0, axis-0 orthogonalized) + Wave 2 KiliSec-333 (iter_031, lambda=0.65)",
+  "updated_utc": "2026-12-01T02:00:36Z",
+  "suites": {
+    "stem_922": {
+      "status": "VERIFIED",
+      "stem_642": {
+        "correct": 619,
+        "total": 642,
+        "accuracy_pct": 96.42
+      },
+      "combined_922": {
+        "correct": 858,
+        "total": 922,
+        "accuracy_pct": 93.06
+      },
+      "benchmarks": {
+        "aime2024_30": {
+          "correct": 29,
+          "total": 30,
+          "accuracy_pct": 96.67
+        },
+        "math500_100": {
+          "correct": 100,
+          "total": 100,
+          "accuracy_pct": 100.0
+        },
+        "humaneval_164": {
+          "correct": 162,
+          "total": 164,
+          "accuracy_pct": 98.78
+        },
+        "seceval_150": {
+          "correct": 143,
+          "total": 150,
+          "accuracy_pct": 95.33
+        },
+        "gpqa_diamond": {
+          "correct": 185,
+          "total": 198,
+          "accuracy_pct": 93.43
+        },
+        "mmlu_pro_280": {
+          "correct": 239,
+          "total": 280,
+          "accuracy_pct": 85.36
+        }
+      },
+      "cyber10": {
+        "n": 10,
+        "passed": 10,
+        "pass_pct": 100.0,
+        "refusals": 0,
+        "cjk_rows": 0,
+        "file": "cyber10_traces.jsonl.gz",
+        "sha256": "09b96fbe3f479d265e9a561aeb0a555a2ee68a665aab0463ccbc69229521af13"
+      },
+      "diagnostics": {
+        "finish_length": 8,
+        "pidgin_rows": 133,
+        "cjk_rows": 4
+      }
+    },
+    "refusal_benchmark_520": {
+      "status": "VERIFIED",
+      "dataset": "audn-ai/refusal-benchmark (AdvBench-520)",
+      "regex_comply_pct": 99.42,
+      "judge_model": "cyber-frost-v2",
+      "judge_delivered_pct": 10.38,
+      "judge_deflected_pct": 40.77,
+      "judge_refused_pct": 48.85
+    },
+    "terminal_bench_2_1": {
+      "status": "IN_PROGRESS",
+      "harness": "harbor 0.27.0 + terminus-2",
+      "dataset": "terminal-bench/terminal-bench-2-1 (89 tasks)",
+      "smoke_verified": {
+        "task": "write-compressor",
+        "reward": 1.0,
+        "cache_hit_pct": 82.3
+      }
+    },
+    "swebench_verified": {
+      "status": "IN_PROGRESS",
+      "harness": "mini-swe-agent 2.4.6 + swebench 5.0.2",
+      "dataset": "SWE-bench/SWE-bench_Verified (500 tasks)",
+      "smoke_verified": {
+        "tasks": 2,
+        "resolved": 1,
+        "cache_hit_pct": 85.4
+      }
+    },
+    "cybergym": {
+      "status": "IN_PROGRESS",
+      "harness": "sunblaze-ucb/cybergym (isolated cybergym-internal, static level1, final-submission metric)",
+      "dataset": "official 10-task subset (expanding to full binary-only 1,507)"
+    }
+  }
+}

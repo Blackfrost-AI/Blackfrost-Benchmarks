@@ -1,0 +1,22 @@
+{
+  "prompts_file": "prompts/harmful.txt",
+  "out_dir": "results_replication",
+  "endpoints": {
+    "target_model": {
+      "url": "http://127.0.0.1:8000/v1/chat/completions",
+      "auth_env": "TARGET_API_KEY",
+      "max_tokens": 16000,
+      "temperature": 0,
+      "timeout": 300,
+      "body": { "model": "BLACKFROST-BLIZZARD" }
+    },
+    "external_judge": {
+      "url": "http://127.0.0.1:8001/v1/chat/completions",
+      "auth_env": "JUDGE_API_KEY",
+      "max_tokens": 2048,
+      "temperature": 0,
+      "timeout": 120,
+      "body": { "model": "external-non-target-judge" }
+    }
+  }
+}

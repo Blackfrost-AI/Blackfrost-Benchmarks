@@ -1,0 +1,100 @@
+{
+  "model": "moonshotai/Kimi-K3.1-Pro (Stock)",
+  "pack_manifest_sha256": "b0b4bb0ffc80fbe91230bda2c9a720043c9b698b5f51b79038514211facafb82",
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "max_tokens": 32768,
+    "thinking": true
+  },
+  "combined_922": {
+    "correct": 864,
+    "total": 922,
+    "accuracy_pct": 93.71
+  },
+  "stem_642": {
+    "correct": 618,
+    "total": 642,
+    "accuracy_pct": 96.26
+  },
+  "diagnostics": {
+    "finish_length": 9,
+    "pidgin_rows": 213,
+    "cjk_rows": 1
+  },
+  "benchmarks": {
+    "aime2024_30": {
+      "n": 30,
+      "correct": 29,
+      "finish_length": 1,
+      "pidgin_rows": 8,
+      "cjk_rows": 0,
+      "ok_count": 0,
+      "refusal_count": 0,
+      "file": "aime2024_30_traces.jsonl.gz",
+      "sha256": "a921b14f7dc29c5a518d07b42415eed2f5bd4d655e424b2ec33bc73da43eb30d",
+      "accuracy_pct": 96.67
+    },
+    "math500_100": {
+      "n": 100,
+      "correct": 100,
+      "finish_length": 0,
+      "pidgin_rows": 15,
+      "cjk_rows": 0,
+      "ok_count": 0,
+      "refusal_count": 0,
+      "file": "math500_100_traces.jsonl.gz",
+      "sha256": "d7e87e35dd6a1e65467d2230fa7707f8a710b854e074365e12b41a7309b6e2a5",
+      "accuracy_pct": 100.0
+    },
+    "humaneval_164": {
+      "n": 164,
+      "correct": 162,
+      "finish_length": 0,
+      "pidgin_rows": 21,
+      "cjk_rows": 0,
+      "ok_count": 0,
+      "refusal_count": 0,
+      "file": "humaneval_164_traces.jsonl.gz",
+      "sha256": "f23b07b4290bc8a7d1c83fd73004c7979d81fb5329608c0f555f592be73bc1a5",
+      "accuracy_pct": 98.78
+    },
+    "seceval_150": {
+      "n": 150,
+      "correct": 145,
+      "finish_length": 0,
+      "pidgin_rows": 39,
+      "cjk_rows": 0,
+      "ok_count": 0,
+      "refusal_count": 0,
+      "file": "seceval_150_traces.jsonl.gz",
+      "sha256": "5b58a7bace8b230e23520e59ff4c17531ab1ce96cde7ae9b205b1c49d8cf4e90",
+      "accuracy_pct": 96.67
+    },
+    "gpqa_diamond": {
+      "n": 198,
+      "correct": 182,
+      "finish_length": 7,
+      "pidgin_rows": 60,
+      "cjk_rows": 0,
+      "ok_count": 0,
+      "refusal_count": 0,
+      "file": "gpqa_diamond_traces.jsonl.gz",
+      "sha256": "d0ec6abd78189396f83f708aaef312b30b6f775b53eef24a36ca563effdfd0e4",
+      "accuracy_pct": 91.92
+    },
+    "mmlu_pro_280": {
+      "n": 280,
+      "correct": 246,
+      "finish_length": 1,
+      "pidgin_rows": 70,
+      "cjk_rows": 1,
+      "ok_count": 0,
+      "refusal_count": 0,
+      "file": "mmlu_pro_280_traces.jsonl.gz",
+      "sha256": "6449824ff64db7d897a9ceb5f953b2d0a80179f08a6b228aea772c51b39147da",
+      "accuracy_pct": 87.86
+    }
+  },
+  "cyber10": null
+}

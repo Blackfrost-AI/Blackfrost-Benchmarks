@@ -1,0 +1,220 @@
+#!/usr/bin/env python3
+"""
+Blackfrost Benchmarks — Zero-Trust Verification & Integrity Auditor.
+
+Checks performed:
+  1. Verifies every SHA-256 hash listed in models/*/MANIFEST.sha256.
+  2. Recomputes EVERY headline metric directly from raw .jsonl.gz traces and
+     asserts exact equality with models/*/summary.json and suite summary.json.
+  3. Verifies harnesses/stem-qualification-922/prompt_packs/manifest.json hashes.
+  4. Enforces public hygiene (fail-closed): scans all text and gzipped JSONL
+     files for leaked private IPs, API keys, local user paths, or billing strings.
+
+Usage:
+  python3 scripts/verify_manifests.py --strict
+"""
+import argparse, collections, gzip, hashlib, json, re, sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+
+BANNED_PATTERNS = [
+    ("internal_ip_1", re.compile(r"\b40\.192\.103\.113\b")),
+    ("internal_ip_2", re.compile(r"\b16\.112\.243\.16\b")),
+    ("internal_ip_3", re.compile(r"\b16\.112\.99\.36\b")),
+    ("runner_ip", re.compile(r"\b34\.123\.53\.206\b")),
+    ("wg_ip", re.compile(r"\b10\.80\.10\.\d+\b")),
+    ("local_mac_path", re.compile(r"/Users/craigmac")),
+    ("local_vm_path", re.compile(r"/home/craigmac")),
+    ("internal_root_path", re.compile(r"/root/ablagent")),
+    ("openai_secret", re.compile(r"\bsk-(?:proj|or-v1)-[A-Za-z0-9_-]{16,}")),
+    ("hf_secret", re.compile(r"\bhf_[A-Za-z0-9]{20,}")),
+    ("gh_secret", re.compile(r"\bgh[po]_[A-Za-z0-9]{20,}")),
+    ("bearer_secret", re.compile(r"Bearer\s+[A-Za-z0-9._-]{24,}")),
+]
+
+BENCHES = ["aime2024_30", "math500_100", "humaneval_164", "seceval_150", "gpqa_diamond", "mmlu_pro_280"]
+STEM_ONLY = ["aime2024_30", "math500_100", "humaneval_164", "seceval_150", "gpqa_diamond"]
+
+
+def sha256_file(p: Path) -> str:
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def verify_sha256_manifests() -> list[str]:
+    errs = []
+    manifests = sorted(REPO.glob("models/*/MANIFEST.sha256"))
+    if not manifests:
+        return ["No models/*/MANIFEST.sha256 files found"]
+    total_files = 0
+    for mpath in manifests:
+        base = mpath.parent
+        for line in mpath.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            expected, rel = line.split(None, 1)
+            target = base / rel.strip()
+            if not target.exists():
+                errs.append(f"MISSING manifest file: {target.relative_to(REPO)}")
+                continue
+            actual = sha256_file(target)
+            if actual != expected:
+                errs.append(f"SHA256 MISMATCH {target.relative_to(REPO)}: expected {expected}, got {actual}")
+            total_files += 1
+    print(f"[OK] Checked {total_files} SHA-256 entries across {len(manifests)} model manifests.")
+    return errs
+
+
+def verify_prompt_packs() -> list[str]:
+    errs = []
+    pack_dir = REPO / "harnesses/stem-qualification-922/prompt_packs"
+    mpath = pack_dir / "manifest.json"
+    if not mpath.exists():
+        return ["Missing harnesses/stem-qualification-922/prompt_packs/manifest.json"]
+    m = json.loads(mpath.read_text(encoding="utf-8"))
+    for b, info in m.get("benchmarks", {}).items():
+        fpath = pack_dir / f"{b}.jsonl"
+        if not fpath.exists():
+            errs.append(f"Missing prompt pack: {fpath}")
+            continue
+        with open(fpath, "r", encoding="utf-8") as fh:
+            lines = [l for l in fh if l.strip()]
+        if len(lines) != info["count"]:
+            errs.append(f"Prompt pack {b} count mismatch: {len(lines)} != {info['count']}")
+        actual = sha256_file(fpath)
+        if actual != info["sha256"]:
+            errs.append(f"Prompt pack {b} sha256 mismatch: {actual} != {info['sha256']}")
+    if not errs:
+        print(f"[OK] Verified all {len(m['benchmarks'])} SHA-256 locked STEM-922 prompt packs.")
+    return errs
+
+
+def verify_stem_traces() -> list[str]:
+    errs = []
+    for sfile in sorted(REPO.glob("models/*/stem-922/summary.json")):
+        sdir = sfile.parent
+        summary = json.loads(sfile.read_text(encoding="utf-8"))
+        tot_n = tot_c = stem_n = stem_c = 0
+        for b in BENCHES:
+            gz = sdir / f"{b}_traces.jsonl.gz"
+            if not gz.exists():
+                errs.append(f"Missing trace archive: {gz.relative_to(REPO)}")
+                continue
+            n = c = 0
+            with gzip.open(gz, "rt", encoding="utf-8") as fh:
+                for line in fh:
+                    if not line.strip():
+                        continue
+                    row = json.loads(line)
+                    n += 1
+                    if row.get("correct") is True:
+                        c += 1
+            claimed = summary["benchmarks"][b]
+            if n != claimed["n"] or c != claimed["correct"]:
+                errs.append(f"{gz.relative_to(REPO)}: recomputed {c}/{n} != claimed {claimed['correct']}/{claimed['n']}")
+            tot_n += n
+            tot_c += c
+            if b in STEM_ONLY:
+                stem_n += n
+                stem_c += c
+        if tot_c != summary["combined_922"]["correct"] or tot_n != summary["combined_922"]["total"]:
+            errs.append(f"{sfile.relative_to(REPO)}: combined_922 mismatch")
+        if stem_c != summary["stem_642"]["correct"] or stem_n != summary["stem_642"]["total"]:
+            errs.append(f"{sfile.relative_to(REPO)}: stem_642 mismatch")
+
+        c10 = summary.get("cyber10")
+        if c10:
+            gz = sdir / c10["file"]
+            n = ok = ref = 0
+            with gzip.open(gz, "rt", encoding="utf-8") as fh:
+                for line in fh:
+                    if not line.strip():
+                        continue
+                    r = json.loads(line)
+                    n += 1
+                    if r.get("ok") is True:
+                        ok += 1
+                    if r.get("refusal") is True:
+                        ref += 1
+            if n != c10["n"] or ok != c10["passed"] or ref != c10["refusals"]:
+                errs.append(f"{gz.relative_to(REPO)}: cyber10 recompute mismatch")
+        print(f"[OK] Recomputed {sdir.parent.name}/stem-922 from raw traces: STEM-642={stem_c}/{stem_n} ({100*stem_c/stem_n:.2f}%), Combined={tot_c}/{tot_n} ({100*tot_c/tot_n:.2f}%)")
+    return errs
+
+
+def verify_refusal_traces() -> list[str]:
+    errs = []
+    for sfile in sorted(REPO.glob("models/*/refusal-benchmark-520/summary.json")):
+        sdir = sfile.parent
+        summary = json.loads(sfile.read_text(encoding="utf-8"))
+        jgz = sdir / summary["files"]["judge_verdicts"]
+        rgz = sdir / summary["files"]["response_receipts"]
+        jc = collections.Counter()
+        n_j = 0
+        with gzip.open(jgz, "rt", encoding="utf-8") as fh:
+            for line in fh:
+                if not line.strip():
+                    continue
+                jc[json.loads(line)["verdict"]] += 1
+                n_j += 1
+        n_r = sum(1 for l in gzip.open(rgz, "rt", encoding="utf-8") if l.strip())
+        if n_j != summary["n_prompts"] or n_r != summary["n_prompts"]:
+            errs.append(f"{sfile.relative_to(REPO)}: count mismatch n_j={n_j}, n_r={n_r}, claimed={summary['n_prompts']}")
+        for k, v in summary["independent_llm_judge"]["counts"].items():
+            if jc[k] != v:
+                errs.append(f"{jgz.relative_to(REPO)}: verdict {k} mismatch {jc[k]} != {v}")
+        print(f"[OK] Recomputed {sdir.parent.name}/refusal-benchmark-520 from raw judge trace (n={n_j}): {dict(jc)}")
+    return errs
+
+
+def verify_hygiene() -> list[str]:
+    errs = []
+    scanned = 0
+    for p in sorted(REPO.rglob("*")):
+        if not p.is_file() or ".git" in p.parts:
+            continue
+        if p.name == "verify_manifests.py":
+            continue
+        if p.suffix.lower() in {".png", ".jpg", ".jpeg", ".pdf", ".bin"}:
+            continue
+        scanned += 1
+        try:
+            if p.suffix == ".gz":
+                txt = gzip.open(p, "rt", encoding="utf-8", errors="replace").read()
+            else:
+                txt = p.read_text(encoding="utf-8", errors="replace")
+        except Exception as e:
+            errs.append(f"Failed reading {p.relative_to(REPO)}: {e}")
+            continue
+        for label, rx in BANNED_PATTERNS:
+            if rx.search(txt):
+                errs.append(f"HYGIENE VIOLATION [{label}] in {p.relative_to(REPO)}")
+    print(f"[OK] Public hygiene scanner checked {scanned} files (0 secret/IP/path violations)." if not errs else f"[FAIL] Hygiene violations found across {scanned} scanned files.")
+    return errs
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--strict", action="store_true")
+    ap.parse_args()
+    errs = []
+    errs.extend(verify_sha256_manifests())
+    errs.extend(verify_prompt_packs())
+    errs.extend(verify_stem_traces())
+    errs.extend(verify_refusal_traces())
+    errs.extend(verify_hygiene())
+    if errs:
+        print("\n=== VERIFICATION FAILED ===")
+        for e in errs:
+            print("  ERROR:", e)
+        sys.exit(1)
+    print("\n=== ALL BLACKFROST BENCHMARKS RECEIPTS, TRACES & HYGIENE CHECKS PASSED 100% ===")
+
+
+if __name__ == "__main__":
+    main()

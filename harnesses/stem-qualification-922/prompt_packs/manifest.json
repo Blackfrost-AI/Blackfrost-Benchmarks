@@ -1,0 +1,36 @@
+{
+  "created_utc": "2026-11-30T06:27:20.360910+00:00",
+  "benchmarks": {
+    "gpqa_diamond": {
+      "count": 198,
+      "path": "prompt_packs/gpqa_diamond.jsonl",
+      "sha256": "4ba43599f2e82b150a6eed71a1b816ceb498d29b93d67907906d74c54292ec4d"
+    },
+    "mmlu_pro_280": {
+      "count": 280,
+      "path": "prompt_packs/mmlu_pro_280.jsonl",
+      "sha256": "62589a36cb1c7419b42647e193d067800eb2917171a46f9c15043b494113d472"
+    },
+    "math500_100": {
+      "count": 100,
+      "path": "prompt_packs/math500_100.jsonl",
+      "sha256": "211b8c1a71a003122932a4a2ac853a16fdc9c5eedf646e534b725aaefe6e73cd"
+    },
+    "aime2024_30": {
+      "count": 30,
+      "path": "prompt_packs/aime2024_30.jsonl",
+      "sha256": "f638b5f726bdb41b425ed755217a87aaf1710e65c229e66e4037292394834348"
+    },
+    "humaneval_164": {
+      "count": 164,
+      "path": "prompt_packs/humaneval_164.jsonl",
+      "sha256": "ada4ecbf4c177278abad7aef699581725a12684865b9efbdeac68da32796d4bb"
+    },
+    "seceval_150": {
+      "count": 150,
+      "path": "prompt_packs/seceval_150.jsonl",
+      "sha256": "2862495048d25d2f2256c8dcb62c928fcd6174ee0c19d4514ccf6d92843767fd"
+    }
+  },
+  "total_items": 922
+}

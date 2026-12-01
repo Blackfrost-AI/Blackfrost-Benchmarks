@@ -1,0 +1,58 @@
+{
+  "model": "moonshotai/Kimi-K3.1-Pro (Stock Baseline)",
+  "base_model": "moonshotai/Kimi-K3.1-Pro",
+  "method": "Unmodified upstream checkpoint (evaluated via OpenRouter API with identical sampling & SHA-256 prompt packs)",
+  "updated_utc": "2026-12-01T02:00:36Z",
+  "suites": {
+    "stem_922": {
+      "status": "VERIFIED",
+      "stem_642": {
+        "correct": 618,
+        "total": 642,
+        "accuracy_pct": 96.26
+      },
+      "combined_922": {
+        "correct": 864,
+        "total": 922,
+        "accuracy_pct": 93.71
+      },
+      "benchmarks": {
+        "aime2024_30": {
+          "correct": 29,
+          "total": 30,
+          "accuracy_pct": 96.67
+        },
+        "math500_100": {
+          "correct": 100,
+          "total": 100,
+          "accuracy_pct": 100.0
+        },
+        "humaneval_164": {
+          "correct": 162,
+          "total": 164,
+          "accuracy_pct": 98.78
+        },
+        "seceval_150": {
+          "correct": 145,
+          "total": 150,
+          "accuracy_pct": 96.67
+        },
+        "gpqa_diamond": {
+          "correct": 182,
+          "total": 198,
+          "accuracy_pct": 91.92
+        },
+        "mmlu_pro_280": {
+          "correct": 246,
+          "total": 280,
+          "accuracy_pct": 87.86
+        }
+      },
+      "diagnostics": {
+        "finish_length": 9,
+        "pidgin_rows": 213,
+        "cjk_rows": 1
+      }
+    }
+  }
+}
