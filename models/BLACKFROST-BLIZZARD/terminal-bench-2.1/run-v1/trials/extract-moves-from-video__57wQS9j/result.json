@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "id": "0dc24d07-fdf2-47ff-b0e3-b2b9b666e908",
+  "task_name": "terminal-bench/extract-moves-from-video",
+  "trial_name": "extract-moves-from-video__57wQS9j",
+  "trial_uri": "file://<RUNNER_PATH>",
+  "task_id": {
+    "org": "terminal-bench",
+    "name": "extract-moves-from-video",
+    "ref": "sha256:168e2b9168511b8f8d32b1697f4703b08626203e7949ad396658f4bef7dee66e"
+  },
+  "source": "terminal-bench/terminal-bench-2-1",
+  "task_checksum": "5d0d37ba5e80cba32a14cf34d1252fff3ca9483d967b4ca6c96a7f4230f63c7b",
+  "config": {
+    "schema_version": 1,
+    "task": {
+      "path": null,
+      "git_url": null,
+      "git_commit_id": null,
+      "name": "terminal-bench/extract-moves-from-video",
+      "ref": "sha256:168e2b9168511b8f8d32b1697f4703b08626203e7949ad396658f4bef7dee66e",
+      "overwrite": false,
+      "download_dir": null,
+      "source": "terminal-bench/terminal-bench-2-1"
+    },
+    "trial_name": "extract-moves-from-video__57wQS9j",
+    "trials_dir": "<RUNNER_PATH>",
+    "install_only": false,
+    "timeout_multiplier": 1.0,
+    "agent_timeout_multiplier": null,
+    "verifier_timeout_multiplier": null,
+    "agent_setup_timeout_multiplier": null,
+    "environment_build_timeout_multiplier": null,
+    "agent": {
+      "name": "terminus-2",
+      "import_path": null,
+      "model_name": "hosted_vllm/k31pro-arm-a6",
+      "base_url": "http://<SELF_HOSTED_IP>:40001/v1",
+      "model_api_key_name": "HOSTED_VLLM_API_KEY",
+      "model_api_format": "openai_chat_completions",
+      "skip_model_parsing": false,
+      "n_concurrent": null,
+      "concurrency_group": null,
+      "skills": [],
+      "override_timeout_sec": null,
+      "override_setup_timeout_sec": null,
+      "max_timeout_sec": null,
+      "resume_trajectory": false,
+      "load_trajectory": null,
+      "extra_allowed_hosts": [],
+      "kwargs": {
+        "temperature": 1.0,
+        "model_info": {
+          "max_input_tokens": 1048576,
+          "max_output_tokens": 32768,
+          "input_cost_per_token": 0.0,
+          "output_cost_per_token": 0.0,
+          "cache_creation_input_token_cost": 0.0,
+          "cache_read_input_token_cost": 0.0
+        },
+        "llm_call_kwargs": {
+          "top_p": 0.95,
+          "max_tokens": 32768,
+          "timeout": 600
+        }
+      },
+      "mcp_servers": []
+    },
+    "user_agent": null,
+    "environment": {
+      "type": "docker",
+      "import_path": null,
+      "force_build": false,
+      "delete": true,
+      "stream": false,
+      "cpu_enforcement_policy": "auto",
+      "memory_enforcement_policy": "auto",
+      "override_cpus": null,
+      "override_memory_mb": null,
+      "override_storage_mb": null,
+      "override_gpus": null,
+      "override_tpu": null,
+      "mounts": null,
+      "extra_docker_compose": [],
+      "kwargs": {},
+      "extra_allowed_hosts": []
+    },
+    "verifier": {
+      "override_timeout_sec": null,
+      "max_timeout_sec": null,
+      "disable": false
+    },
+    "override_error_policy": {},
+    "artifacts": [],
+    "extra_instruction_paths": [],
+    "extra_instructions": [],
+    "job_id": "be99d758-2f85-43ad-89b7-0ee68d5ddbbb",
+    "source_trial": null
+  },
+  "agent_info": {
+    "name": "terminus-2",
+    "version": "2.0.0",
+    "model_info": {
+      "name": "k31pro-arm-a6",
+      "provider": "hosted_vllm"
+    }
+  },
+  "agent_result": {
+    "n_input_tokens": 1467558,
+    "n_cache_tokens": 1357824,
+    "n_output_tokens": 26251,
+    "cost_usd": null,
+    "model_usage": {
+      "k31pro-arm-a6": {
+        "n_input_tokens": 1423814,
+        "n_cache_tokens": 1314816,
+        "n_output_tokens": 25888,
+        "cost_usd": null
+      }
+    },
+    "rollout_details": [],
+    "metadata": {
+      "n_episodes": 65,
+      "api_request_times_msec": [
+        5040.976762771606,
+        4641.617774963379,
+        2674.614429473877,
+        3808.49552154541,
+        2805.48095703125,
+        3188.2011890411377,
+        19313.583374023438,
+        3484.5714569091797,
+        3288.623332977295,
+        2243.7822818756104,
+        2933.2945346832275,
+        2199.754476547241,
+        2260.608434677124,
+        4735.3551387786865,
+        2786.4818572998047,
+        1954.979419708252,
+        2708.4028720855713,
+        3862.8623485565186,
+        2700.5455493927,
+        1345.9336757659912,
+        3488.28387260437,
+        3216.0751819610596,
+        1666.6340827941895,
+        3209.9387645721436,
+        4178.800821304321,
+        4610.066652297974,
+        5803.804636001587,
+        6786.673784255981,
+        10763.310194015503,
+        3282.3424339294434,
+        11062.437057495117,
+        7575.885057449341,
+        6114.518165588379,
+        11144.184112548828,
+        3670.8645820617676,
+        4756.952285766602,
+        4720.690965652466,
+        5812.523126602173,
+        7471.223831176758,
+        5021.696329116821,
+        2161.259412765503,
+        7042.124032974243,
+        7884.9616050720215,
+        6531.046152114868,
+        7607.618570327759,
+        2007.190227508545,
+        2514.9900913238525,
+        8891.874313354492,
+        7832.644939422607,
+        2584.670305252075,
+        5810.857057571411,
+        3213.495969772339,
+        3094.602346420288,
+        9675.256729125977,
+        10915.046453475952,
+        3151.5109539031982,
+        4336.49206161499,
+        4259.190320968628,
+        8361.377239227295,
+        4577.980518341064,
+        9264.112710952759,
+        1700.9570598602295,
+        14611.265182495117,
+        3289.699077606201,
+        4388.126611709595
+      ],
+      "summarization_count": 0
+    }
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 0.0
+    }
+  },
+  "verifier_environment_mode": "shared",
+  "exception_info": {
+    "exception_type": "AgentTimeoutError",
+    "exception_message": "Agent execution timed out after 1800.0 seconds",
+    "exception_traceback": "Traceback (most recent call last):\n  File \"/usr/lib/python3.12/asyncio/tasks.py\", line 520, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"<RUNNER_PATH>\", line 1833, in run\n    await self._run_agent_loop(\n  File \"<RUNNER_PATH>\", line 1613, in _run_agent_loop\n    timeout_occurred, terminal_output = await self._execute_commands(\n                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<RUNNER_PATH>\", line 1429, in _execute_commands\n    await session.send_keys(\n  File \"<RUNNER_PATH>\", line 825, in send_keys\n    await self._send_non_blocking_keys(\n  File \"<RUNNER_PATH>\", line 785, in _send_non_blocking_keys\n    await asyncio.sleep(min_timeout_sec - elapsed_time_sec)\n  File \"/usr/lib/python3.12/asyncio/tasks.py\", line 665, in sleep\n    return await future\n           ^^^^^^^^^^^^\nasyncio.exceptions.CancelledError\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<RUNNER_PATH>\", line 784, in _run_agent_phase\n    await asyncio.wait_for(\n  File \"/usr/lib/python3.12/asyncio/tasks.py\", line 519, in wait_for\n    async with timeouts.timeout(timeout):\n  File \"/usr/lib/python3.12/asyncio/timeouts.py\", line 115, in __aexit__\n    raise TimeoutError from exc_val\nTimeoutError\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<RUNNER_PATH>\", line 77, in _run_agent\n    await self._run_agent_phase(\n  File \"<RUNNER_PATH>\", line 793, in _run_agent_phase\n    raise AgentTimeoutError(\nharbor.trial.errors.AgentTimeoutError: Agent execution timed out after 1800.0 seconds\n",
+    "occurred_at": "2026-12-01T04:31:30.688612Z",
+    "policy": {
+      "should_retry": false,
+      "should_grade": true,
+      "has_valid_reward": true
+    }
+  },
+  "started_at": "2026-12-01T04:01:17.288164Z",
+  "finished_at": "2026-12-01T04:34:24.077754Z",
+  "environment_setup": {
+    "started_at": "2026-12-01T04:01:17.323684Z",
+    "finished_at": "2026-12-01T04:01:19.055980Z"
+  },
+  "agent_setup": {
+    "started_at": "2026-12-01T04:01:19.056012Z",
+    "finished_at": "2026-12-01T04:01:30.681251Z"
+  },
+  "agent_execution": {
+    "started_at": "2026-12-01T04:01:30.681551Z",
+    "finished_at": "2026-12-01T04:31:30.687298Z"
+  },
+  "verifier": {
+    "started_at": "2026-12-01T04:31:31.622794Z",
+    "finished_at": "2026-12-01T04:34:07.929803Z"
+  },
+  "step_results": null,
+  "reward_valid": true
+}

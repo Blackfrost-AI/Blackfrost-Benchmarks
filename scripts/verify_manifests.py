@@ -258,6 +258,45 @@ def verify_paired_suites() -> list[str]:
     return errs
 
 
+
+def verify_tbench_traces() -> list[str]:
+    errs = []
+    for sfile in sorted(REPO.glob("models/*/terminal-bench-2.1/*/summary.json")):
+        sdir = sfile.parent
+        summary = json.loads(sfile.read_text(encoding="utf-8"))
+        trials_dir = sdir / "trials"
+        if not trials_dir.is_dir():
+            errs.append(f"Missing trials/ dir beside {sfile.relative_to(REPO)}")
+            continue
+        passed = 0
+        n = 0
+        for t in summary.get("trials", []):
+            rf = trials_dir / t["trial_name"] / "result.json"
+            if not rf.exists():
+                errs.append(f"Missing TB2.1 result.json for {t['trial_name']}")
+                continue
+            r = json.loads(rf.read_text(encoding="utf-8"))
+            rew = ((r.get("verifier_result") or {}).get("rewards") or {}).get("reward")
+            ok = (rew == 1.0)
+            if ok != bool(t["passed"]) or rew != t["reward"]:
+                errs.append(f"TB2.1 verdict mismatch on {t['trial_name']}: raw={rew} vs summary={t['reward']}")
+            if t.get("has_trajectory"):
+                tf = trials_dir / t["trial_name"] / "trajectory.json.gz"
+                if not tf.exists():
+                    errs.append(f"Missing TB2.1 trajectory.json.gz for {t['trial_name']}")
+                else:
+                    tj = json.loads(gzip.open(tf, "rt", encoding="utf-8").read())
+                    if not isinstance(tj, dict) or "steps" not in tj:
+                        errs.append(f"Invalid ATIF trajectory JSON for {t['trial_name']}")
+            if ok:
+                passed += 1
+            n += 1
+        if n != summary["n_tasks"] or passed != summary["passed"]:
+            errs.append(f"TB2.1 aggregate mismatch in {sfile.relative_to(REPO)}: {passed}/{n} != {summary['passed']}/{summary['n_tasks']}")
+        print(f"[OK] Recomputed {sdir.parent.parent.name}/terminal-bench-2.1/{sdir.name} from raw Harbor trials: {passed}/{n} ({100*passed/max(1,n):.2f}%)")
+    return errs
+
+
 def verify_hygiene() -> list[str]:
     errs = []
     scanned = 0
@@ -295,6 +334,7 @@ def main():
     errs.extend(verify_paired_suites())
     errs.extend(verify_refusal_traces())
     errs.extend(verify_cybergym_traces())
+    errs.extend(verify_tbench_traces())
     errs.extend(verify_hygiene())
     if errs:
         print("\n=== VERIFICATION FAILED ===")

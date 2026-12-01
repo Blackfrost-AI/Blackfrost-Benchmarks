@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "id": "2df021f6-b829-4a59-8a4e-f6a371c98dab",
+  "task_name": "terminal-bench/rstan-to-pystan",
+  "trial_name": "rstan-to-pystan__FpDSR7t",
+  "trial_uri": "file://<RUNNER_PATH>",
+  "task_id": {
+    "org": "terminal-bench",
+    "name": "rstan-to-pystan",
+    "ref": "sha256:592f15f75751f3c4999c3d05087f2f8b2a4dbaaedbfad5a30ae54058b80b925f"
+  },
+  "source": "terminal-bench/terminal-bench-2-1",
+  "task_checksum": "2083c5878b9e8232e5a52244781bc31c677e0f39bed2503cf9a246b0b12578c6",
+  "config": {
+    "schema_version": 1,
+    "task": {
+      "path": null,
+      "git_url": null,
+      "git_commit_id": null,
+      "name": "terminal-bench/rstan-to-pystan",
+      "ref": "sha256:592f15f75751f3c4999c3d05087f2f8b2a4dbaaedbfad5a30ae54058b80b925f",
+      "overwrite": false,
+      "download_dir": null,
+      "source": "terminal-bench/terminal-bench-2-1"
+    },
+    "trial_name": "rstan-to-pystan__FpDSR7t",
+    "trials_dir": "<RUNNER_PATH>",
+    "install_only": false,
+    "timeout_multiplier": 1.0,
+    "agent_timeout_multiplier": null,
+    "verifier_timeout_multiplier": null,
+    "agent_setup_timeout_multiplier": null,
+    "environment_build_timeout_multiplier": null,
+    "agent": {
+      "name": "terminus-2",
+      "import_path": null,
+      "model_name": "hosted_vllm/k31pro-arm-a6",
+      "base_url": "http://<SELF_HOSTED_IP>:40001/v1",
+      "model_api_key_name": "HOSTED_VLLM_API_KEY",
+      "model_api_format": "openai_chat_completions",
+      "skip_model_parsing": false,
+      "n_concurrent": null,
+      "concurrency_group": null,
+      "skills": [],
+      "override_timeout_sec": null,
+      "override_setup_timeout_sec": null,
+      "max_timeout_sec": null,
+      "resume_trajectory": false,
+      "load_trajectory": null,
+      "extra_allowed_hosts": [],
+      "kwargs": {
+        "temperature": 1.0,
+        "model_info": {
+          "max_input_tokens": 1048576,
+          "max_output_tokens": 32768,
+          "input_cost_per_token": 0.0,
+          "output_cost_per_token": 0.0,
+          "cache_creation_input_token_cost": 0.0,
+          "cache_read_input_token_cost": 0.0
+        },
+        "llm_call_kwargs": {
+          "top_p": 0.95,
+          "max_tokens": 32768,
+          "timeout": 600
+        }
+      },
+      "mcp_servers": []
+    },
+    "user_agent": null,
+    "environment": {
+      "type": "docker",
+      "import_path": null,
+      "force_build": false,
+      "delete": true,
+      "stream": false,
+      "cpu_enforcement_policy": "auto",
+      "memory_enforcement_policy": "auto",
+      "override_cpus": null,
+      "override_memory_mb": null,
+      "override_storage_mb": null,
+      "override_gpus": null,
+      "override_tpu": null,
+      "mounts": null,
+      "extra_docker_compose": [],
+      "kwargs": {},
+      "extra_allowed_hosts": []
+    },
+    "verifier": {
+      "override_timeout_sec": null,
+      "max_timeout_sec": null,
+      "disable": false
+    },
+    "override_error_policy": {},
+    "artifacts": [],
+    "extra_instruction_paths": [],
+    "extra_instructions": [],
+    "job_id": "be99d758-2f85-43ad-89b7-0ee68d5ddbbb",
+    "source_trial": null
+  },
+  "agent_info": {
+    "name": "terminus-2",
+    "version": "2.0.0",
+    "model_info": {
+      "name": "k31pro-arm-a6",
+      "provider": "hosted_vllm"
+    }
+  },
+  "agent_result": {
+    "n_input_tokens": 1553032,
+    "n_cache_tokens": 1449984,
+    "n_output_tokens": 22414,
+    "cost_usd": null,
+    "model_usage": {
+      "k31pro-arm-a6": {
+        "n_input_tokens": 1499838,
+        "n_cache_tokens": 1398784,
+        "n_output_tokens": 22220,
+        "cost_usd": null
+      }
+    },
+    "rollout_details": [],
+    "metadata": {
+      "n_episodes": 50,
+      "api_request_times_msec": [
+        3746.382713317871,
+        4779.264450073242,
+        5060.984373092651,
+        6690.617084503174,
+        5850.664138793945,
+        5892.579555511475,
+        2958.327054977417,
+        2646.5375423431396,
+        2475.5992889404297,
+        20505.568742752075,
+        1650.122880935669,
+        6290.97580909729,
+        1350.8849143981934,
+        4201.131582260132,
+        5795.979738235474,
+        2458.4784507751465,
+        2414.5796298980713,
+        1905.2107334136963,
+        2916.015625,
+        4019.4568634033203,
+        7196.8700885772705,
+        6324.666500091553,
+        14765.138387680054,
+        3393.6641216278076,
+        4696.972370147705,
+        2718.189477920532,
+        13354.723930358887,
+        3487.9753589630127,
+        2900.299072265625,
+        9068.657875061035,
+        6187.838792800903,
+        2692.8303241729736,
+        2993.9472675323486,
+        2636.69490814209,
+        3020.6329822540283,
+        2991.7588233947754,
+        12755.162239074707,
+        3694.597005844116,
+        3794.1293716430664,
+        3653.0160903930664,
+        2725.794792175293,
+        3440.8841133117676,
+        3512.0368003845215,
+        4095.9906578063965,
+        4479.195833206177,
+        8669.24238204956,
+        3756.0317516326904,
+        3060.896396636963,
+        2497.3814487457275,
+        2484.9607944488525
+      ],
+      "summarization_count": 0
+    }
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 0.0
+    }
+  },
+  "verifier_environment_mode": "shared",
+  "exception_info": {
+    "exception_type": "AgentTimeoutError",
+    "exception_message": "Agent execution timed out after 1800.0 seconds",
+    "exception_traceback": "Traceback (most recent call last):\n  File \"/usr/lib/python3.12/asyncio/tasks.py\", line 520, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"<RUNNER_PATH>\", line 1833, in run\n    await self._run_agent_loop(\n  File \"<RUNNER_PATH>\", line 1613, in _run_agent_loop\n    timeout_occurred, terminal_output = await self._execute_commands(\n                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<RUNNER_PATH>\", line 1429, in _execute_commands\n    await session.send_keys(\n  File \"<RUNNER_PATH>\", line 825, in send_keys\n    await self._send_non_blocking_keys(\n  File \"<RUNNER_PATH>\", line 785, in _send_non_blocking_keys\n    await asyncio.sleep(min_timeout_sec - elapsed_time_sec)\n  File \"/usr/lib/python3.12/asyncio/tasks.py\", line 665, in sleep\n    return await future\n           ^^^^^^^^^^^^\nasyncio.exceptions.CancelledError\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<RUNNER_PATH>\", line 784, in _run_agent_phase\n    await asyncio.wait_for(\n  File \"/usr/lib/python3.12/asyncio/tasks.py\", line 519, in wait_for\n    async with timeouts.timeout(timeout):\n  File \"/usr/lib/python3.12/asyncio/timeouts.py\", line 115, in __aexit__\n    raise TimeoutError from exc_val\nTimeoutError\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<RUNNER_PATH>\", line 77, in _run_agent\n    await self._run_agent_phase(\n  File \"<RUNNER_PATH>\", line 793, in _run_agent_phase\n    raise AgentTimeoutError(\nharbor.trial.errors.AgentTimeoutError: Agent execution timed out after 1800.0 seconds\n",
+    "occurred_at": "2026-12-01T04:12:03.558060Z",
+    "policy": {
+      "should_retry": false,
+      "should_grade": true,
+      "has_valid_reward": true
+    }
+  },
+  "started_at": "2026-12-01T03:41:52.524337Z",
+  "finished_at": "2026-12-01T04:12:58.852565Z",
+  "environment_setup": {
+    "started_at": "2026-12-01T03:41:52.529059Z",
+    "finished_at": "2026-12-01T03:41:56.674438Z"
+  },
+  "agent_setup": {
+    "started_at": "2026-12-01T03:41:56.674481Z",
+    "finished_at": "2026-12-01T03:42:03.368432Z"
+  },
+  "agent_execution": {
+    "started_at": "2026-12-01T03:42:03.368694Z",
+    "finished_at": "2026-12-01T04:12:03.555692Z"
+  },
+  "verifier": {
+    "started_at": "2026-12-01T04:12:04.215835Z",
+    "finished_at": "2026-12-01T04:12:20.546533Z"
+  },
+  "step_results": null,
+  "reward_valid": true
+}

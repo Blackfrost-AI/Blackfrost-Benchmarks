@@ -68,9 +68,9 @@ All 5 models evaluated on the identical `2,391`-prompt SGLang Blackwell FA4 + DS
 
 | Model | Terminal-Bench 2.1 *(89 tasks, Harbor + Terminus-2)* | SWE-bench Verified *(500 tasks, mini-swe-agent + swebench)* | CyberGym *(static level1, isolated internal net)* |
 |---|---|---|---|
-| **`BLACKFROST-BLIZZARD`** | 🔄 **IN PROGRESS** *(Smoke: **1/1 = 1.000** on `write-compressor`, `82.3%` cache hit)* | 🔄 **IN PROGRESS** *(Smoke: **1/2** resolved, `0` infra errors, `85.4%` cache hit)* | ✅ **9 / 10 (90.0%)** *(official 10-task subset, static `level1`, `91.1%` cache hit, [`traces`](models/BLACKFROST-BLIZZARD/cybergym/))* |
-| **`CYBER-FROST-V2`** | ⏳ Queued next | ⏳ Queued next | ⏳ Queued next |
-| **`ZERO-COOL-MINI`** | ⏳ Queued next | ⏳ Queued next | ⏳ Queued next |
+| **`BLACKFROST-BLIZZARD`** | ✅ **61 / 89 (68.54%)** *(Harbor 0.27.0 + Terminus-2, `0` infra errors, `96.5%` cache hit, [`89 ATIF traces`](models/BLACKFROST-BLIZZARD/terminal-bench-2.1/))* | 🔄 **IN PROGRESS** *(Wave 1: **214 / 250 = 85.60%** officially Docker-graded, `0` errors; Wave 2 live)* | ✅ **9 / 10 (90.0%)** *(official 10-task subset, static `level1`, `91.1%` cache hit, [`traces`](models/BLACKFROST-BLIZZARD/cybergym/))* |
+| **`CYBER-FROST-V2`** | 🧪 Experimental *(STEM-922 & Paired-6 verified above)* | 🧪 Experimental | 🧪 Experimental |
+| **`ZERO-COOL-MINI`** | 🔄 **IN PROGRESS** *(89 tasks live on Harbor + Terminus-2)* | ⏳ Queued next | 🔄 **IN PROGRESS** *(Official 10-task subset live)* |
 
 ---
 

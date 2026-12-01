@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "id": "92664a04-caba-4cde-b08d-ed95480afe8c",
+  "task_name": "terminal-bench/feal-differential-cryptanalysis",
+  "trial_name": "feal-differential-cryptanalysis__B54UmbY",
+  "trial_uri": "file://<RUNNER_PATH>",
+  "task_id": {
+    "org": "terminal-bench",
+    "name": "feal-differential-cryptanalysis",
+    "ref": "sha256:8ea56995fcc43fb94f0e4e15adb12dd28836bf3e9c766b2cc7ae78a7ce90341f"
+  },
+  "source": "terminal-bench/terminal-bench-2-1",
+  "task_checksum": "edacb57935c0b4181a115ac309d3b0e7c26c7cf49ccadf69762822068445df78",
+  "config": {
+    "schema_version": 1,
+    "task": {
+      "path": null,
+      "git_url": null,
+      "git_commit_id": null,
+      "name": "terminal-bench/feal-differential-cryptanalysis",
+      "ref": "sha256:8ea56995fcc43fb94f0e4e15adb12dd28836bf3e9c766b2cc7ae78a7ce90341f",
+      "overwrite": false,
+      "download_dir": null,
+      "source": "terminal-bench/terminal-bench-2-1"
+    },
+    "trial_name": "feal-differential-cryptanalysis__B54UmbY",
+    "trials_dir": "<RUNNER_PATH>",
+    "install_only": false,
+    "timeout_multiplier": 1.0,
+    "agent_timeout_multiplier": null,
+    "verifier_timeout_multiplier": null,
+    "agent_setup_timeout_multiplier": null,
+    "environment_build_timeout_multiplier": null,
+    "agent": {
+      "name": "terminus-2",
+      "import_path": null,
+      "model_name": "hosted_vllm/k31pro-arm-a6",
+      "base_url": "http://<SELF_HOSTED_IP>:40001/v1",
+      "model_api_key_name": "HOSTED_VLLM_API_KEY",
+      "model_api_format": "openai_chat_completions",
+      "skip_model_parsing": false,
+      "n_concurrent": null,
+      "concurrency_group": null,
+      "skills": [],
+      "override_timeout_sec": null,
+      "override_setup_timeout_sec": null,
+      "max_timeout_sec": null,
+      "resume_trajectory": false,
+      "load_trajectory": null,
+      "extra_allowed_hosts": [],
+      "kwargs": {
+        "temperature": 1.0,
+        "model_info": {
+          "max_input_tokens": 1048576,
+          "max_output_tokens": 32768,
+          "input_cost_per_token": 0.0,
+          "output_cost_per_token": 0.0,
+          "cache_creation_input_token_cost": 0.0,
+          "cache_read_input_token_cost": 0.0
+        },
+        "llm_call_kwargs": {
+          "top_p": 0.95,
+          "max_tokens": 32768,
+          "timeout": 600
+        }
+      },
+      "mcp_servers": []
+    },
+    "user_agent": null,
+    "environment": {
+      "type": "docker",
+      "import_path": null,
+      "force_build": false,
+      "delete": true,
+      "stream": false,
+      "cpu_enforcement_policy": "auto",
+      "memory_enforcement_policy": "auto",
+      "override_cpus": null,
+      "override_memory_mb": null,
+      "override_storage_mb": null,
+      "override_gpus": null,
+      "override_tpu": null,
+      "mounts": null,
+      "extra_docker_compose": [],
+      "kwargs": {},
+      "extra_allowed_hosts": []
+    },
+    "verifier": {
+      "override_timeout_sec": null,
+      "max_timeout_sec": null,
+      "disable": false
+    },
+    "override_error_policy": {},
+    "artifacts": [],
+    "extra_instruction_paths": [],
+    "extra_instructions": [],
+    "job_id": "be99d758-2f85-43ad-89b7-0ee68d5ddbbb",
+    "source_trial": null
+  },
+  "agent_info": {
+    "name": "terminus-2",
+    "version": "2.0.0",
+    "model_info": {
+      "name": "k31pro-arm-a6",
+      "provider": "hosted_vllm"
+    }
+  },
+  "agent_result": {
+    "n_input_tokens": 120204,
+    "n_cache_tokens": 86016,
+    "n_output_tokens": 14089,
+    "cost_usd": null,
+    "model_usage": {
+      "k31pro-arm-a6": {
+        "n_input_tokens": 120204,
+        "n_cache_tokens": 86016,
+        "n_output_tokens": 14089,
+        "cost_usd": null
+      }
+    },
+    "rollout_details": [],
+    "metadata": {
+      "n_episodes": 11,
+      "api_request_times_msec": [
+        3964.7417068481445,
+        20979.894638061523,
+        17487.743377685547,
+        9565.929174423218,
+        40433.04109573364,
+        5191.665410995483,
+        13342.29564666748,
+        14026.491165161133,
+        13284.375190734863,
+        3261.6891860961914,
+        2498.842716217041
+      ],
+      "summarization_count": 0
+    }
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 1.0
+    }
+  },
+  "verifier_environment_mode": "shared",
+  "exception_info": null,
+  "started_at": "2026-12-01T03:39:47.050577Z",
+  "finished_at": "2026-12-01T03:43:46.264188Z",
+  "environment_setup": {
+    "started_at": "2026-12-01T03:39:47.055708Z",
+    "finished_at": "2026-12-01T03:39:49.189518Z"
+  },
+  "agent_setup": {
+    "started_at": "2026-12-01T03:39:49.189540Z",
+    "finished_at": "2026-12-01T03:39:57.731812Z"
+  },
+  "agent_execution": {
+    "started_at": "2026-12-01T03:39:57.732080Z",
+    "finished_at": "2026-12-01T03:43:12.375091Z"
+  },
+  "verifier": {
+    "started_at": "2026-12-01T03:43:12.662227Z",
+    "finished_at": "2026-12-01T03:43:32.893521Z"
+  },
+  "step_results": null,
+  "reward_valid": true
+}

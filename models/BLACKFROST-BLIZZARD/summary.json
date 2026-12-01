@@ -2,7 +2,7 @@
   "model": "Blackfrost-Research/BLACKFROST-BLIZZARD",
   "base_model": "moonshotai/Kimi-K3.1-Pro",
   "method": "Directional Weight Modification (DWM alpha=8.0, axis-0 orthogonalized) + Wave 2 KiliSec-333 (iter_031, lambda=0.65)",
-  "updated_utc": "2026-12-01T02:15:53Z",
+  "updated_utc": "2026-12-01T05:20:33Z",
   "suites": {
     "stem_922": {
       "status": "VERIFIED",
@@ -73,23 +73,26 @@
       "judge_refused_pct": 48.85
     },
     "terminal_bench_2_1": {
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "harness": "harbor 0.27.0 + terminus-2",
       "dataset": "terminal-bench/terminal-bench-2-1 (89 tasks)",
-      "smoke_verified": {
-        "task": "write-compressor",
-        "reward": 1.0,
-        "cache_hit_pct": 82.3
-      }
+      "passed": 61,
+      "n_tasks": 89,
+      "pass_rate_pct": 68.54,
+      "infra_errors": 0,
+      "agent_timeouts": 10,
+      "prompt_cache_hit_pct": 96.54
     },
     "swebench_verified": {
       "status": "IN_PROGRESS",
       "harness": "mini-swe-agent 2.4.6 + swebench 5.0.2",
       "dataset": "SWE-bench/SWE-bench_Verified (500 tasks)",
-      "smoke_verified": {
-        "tasks": 2,
-        "resolved": 1,
-        "cache_hit_pct": 85.4
+      "wave1_graded": {
+        "resolved": 214,
+        "completed": 250,
+        "resolved_pct": 85.6,
+        "errors": 0,
+        "infra_failures": 0
       }
     },
     "cybergym": {
