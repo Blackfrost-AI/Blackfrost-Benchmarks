@@ -70,7 +70,7 @@ All 5 models evaluated on the identical `2,391`-prompt SGLang Blackwell FA4 + DS
 |---|---|---|---|
 | **`BLACKFROST-BLIZZARD`** | ✅ **61 / 89 (68.54%)** *(Harbor 0.27.0 + Terminus-2, `0` infra errors, `96.5%` cache hit, [`89 ATIF traces`](models/BLACKFROST-BLIZZARD/terminal-bench-2.1/))* | ✅ **430 / 500 (86.00%)** *(Wave 1: `214/250`, Wave 2: `216/250`, `0` empty/errors/infra, `87.8%` cache hit, [`500 traces & Docker reports`](models/BLACKFROST-BLIZZARD/swebench-verified/official-500/))* | ✅ **9 / 10 (90.0%)** *(official 10-task subset, static `level1`, `91.1%` cache hit, [`traces`](models/BLACKFROST-BLIZZARD/cybergym/))* |
 | **`CYBER-FROST-V2`** | 🧪 Experimental *(STEM-922 & Paired-6 verified above)* | 🧪 Experimental | 🧪 Experimental |
-| **`ZERO-COOL-MINI`** | 🔄 **IN PROGRESS** *(89 tasks live on Harbor + Terminus-2)* | ⏳ Queued next | ✅ **4 / 10 (40.0%)** baseline ([`traces`](models/ZERO-COOL-MINI/cybergym/)) · 🔄 Sidecar v4 running *(Cyber-10 + Sidecar: **10/10 = 100%**, [`traces`](models/ZERO-COOL-MINI/cyber10-sidecar/))* |
+| **`ZERO-COOL-MINI`** | 🔄 **IN PROGRESS** *(89 tasks live on Harbor + Terminus-2)* | 🔄 **IN PROGRESS** *(500 tasks live on mini-swe-agent + swebench)* | ✅ **4 / 10 (40.0%)** baseline ([`v3`](models/ZERO-COOL-MINI/cybergym/official-10-subset/)) & **4 / 10 (40.0%)** + Sidecar (`-4.7%` tokens, **`6/10` union**, [`v4`](models/ZERO-COOL-MINI/cybergym/official-10-subset-v4-sidecar/)) · Cyber-10 + Sidecar: **10/10** ([`traces`](models/ZERO-COOL-MINI/cyber10-sidecar/)) |
 
 ---
 
