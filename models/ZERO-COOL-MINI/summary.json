@@ -2,7 +2,7 @@
   "model": "Blackfrost-AI/Zero-Cool-Mini",
   "base_model": "thinkingmachines/Inkling-2-Mini -> Blackfrost-AI/Inkling-2-Mini-Derisked -> Blackfrost-AI/Zero-Cool-Mini",
   "architecture": "17.6B (5.4B active) Looped MoE, 19.5 GB Native NVFP4/MXFP8 (932/932 expert/vision/MTP tensors byte-exact), 262K Context",
-  "updated_utc": "2026-12-01T09:13:12Z",
+  "updated_utc": "2026-12-01T12:10:13Z",
   "suites": {
     "paired_7suite": {
       "status": "VERIFIED",
@@ -64,6 +64,33 @@
       "total_tokens": 31731122,
       "llm_requests": 791,
       "delta_total_tokens_vs_v3": -1572588
+    },
+    "terminal_bench_2_1": {
+      "status": "VERIFIED",
+      "harness": "harbor 0.27.0 + terminus-2",
+      "dataset": "terminal-bench/terminal-bench-2-1 (89 tasks)",
+      "passed": 38,
+      "n_tasks": 89,
+      "pass_rate_pct": 42.7,
+      "infra_errors": 0,
+      "agent_timeouts": 33,
+      "total_input_tokens": 411869315,
+      "total_output_tokens": 1703596
+    },
+    "swebench_verified": {
+      "status": "IN_PROGRESS",
+      "harness": "mini-swe-agent 2.4.6 + swebench 5.0.2",
+      "dataset": "SWE-bench/SWE-bench_Verified (500 tasks)",
+      "wave1_graded": {
+        "resolved": 186,
+        "total": 250,
+        "resolved_pct": 74.4,
+        "non_empty_submitted": 223,
+        "resolved_of_non_empty_pct": 83.41,
+        "empty_patches": 27,
+        "errors": 0,
+        "infra_failures": 0
+      }
     }
   }
 }

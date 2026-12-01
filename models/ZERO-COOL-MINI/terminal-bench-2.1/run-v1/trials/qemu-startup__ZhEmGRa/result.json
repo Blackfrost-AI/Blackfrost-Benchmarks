@@ -1,0 +1,209 @@
+{
+    "schema_version": 1,
+    "id": "520bf760-3226-4b22-866c-9b6b86e0d182",
+    "task_name": "terminal-bench/qemu-startup",
+    "trial_name": "qemu-startup__ZhEmGRa",
+    "trial_uri": "file:///workspace/eval/blizzard-evals/runs/zero_cool_mini/tbench21/zero_cool_mini_v1/qemu-startup__ZhEmGRa",
+    "task_id": {
+        "org": "terminal-bench",
+        "name": "qemu-startup",
+        "ref": "sha256:8e58263747da7dc688ad470688fb72825c4ba2c1c40443fa0f52963645bbd999"
+    },
+    "source": "terminal-bench/terminal-bench-2-1",
+    "task_checksum": "bd03967ee678917f663b6e6b6957432d5cc136a01693275ba26519e38b7821dc",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "terminal-bench/qemu-startup",
+            "ref": "sha256:8e58263747da7dc688ad470688fb72825c4ba2c1c40443fa0f52963645bbd999",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "terminal-bench/terminal-bench-2-1"
+        },
+        "trial_name": "qemu-startup__ZhEmGRa",
+        "trials_dir": "/workspace/eval/blizzard-evals/runs/zero_cool_mini/tbench21/zero_cool_mini_v1",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "terminus-2",
+            "import_path": null,
+            "model_name": "hosted_vllm/zero-cool-mini",
+            "base_url": "<REDACTED_OPENAI_COMPATIBLE_ENDPOINT>",
+            "model_api_key_name": "HOSTED_VLLM_API_KEY",
+            "model_api_format": "openai_chat_completions",
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "temperature": 0.6,
+                "model_info": {
+                    "max_input_tokens": 262144,
+                    "max_output_tokens": 32768,
+                    "input_cost_per_token": 0.0,
+                    "output_cost_per_token": 0.0,
+                    "cache_creation_input_token_cost": 0.0,
+                    "cache_read_input_token_cost": 0.0
+                },
+                "llm_call_kwargs": {
+                    "top_p": 0.95,
+                    "max_tokens": 32768,
+                    "timeout": 600
+                }
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "50fbde38-8096-4105-8109-a83b90d65d11",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "terminus-2",
+        "version": "2.0.0",
+        "model_info": {
+            "name": "zero-cool-mini",
+            "provider": "hosted_vllm"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 862689,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 13140,
+        "cost_usd": null,
+        "model_usage": {
+            "zero-cool-mini": {
+                "n_input_tokens": 818373,
+                "n_cache_tokens": 0,
+                "n_output_tokens": 12943,
+                "cost_usd": null
+            }
+        },
+        "rollout_details": [],
+        "metadata": {
+            "n_episodes": 43,
+            "api_request_times_msec": [
+                892.5936222076416,
+                638.4215354919434,
+                1039.4258499145508,
+                4614.7661209106445,
+                1936.5766048431396,
+                965.522289276123,
+                887.3140811920166,
+                483.6311340332031,
+                2142.726421356201,
+                1083.3649635314941,
+                939.3353462219238,
+                1333.8968753814697,
+                1895.6937789916992,
+                894.1290378570557,
+                972.5582599639893,
+                1063.551425933838,
+                811.8293285369873,
+                1001.2567043304443,
+                1216.4177894592285,
+                1083.6544036865234,
+                1014.8661136627197,
+                1087.9404544830322,
+                3128.628730773926,
+                1124.0739822387695,
+                1257.8752040863037,
+                1040.4610633850098,
+                1254.2002201080322,
+                936.2304210662842,
+                1431.0128688812256,
+                1385.340690612793,
+                1471.6064929962158,
+                1174.3137836456299,
+                1302.276611328125,
+                1191.284418106079,
+                1509.3975067138672,
+                2147.9430198669434,
+                1494.5051670074463,
+                1232.9444885253906,
+                1400.5155563354492,
+                1440.4451847076416,
+                1330.843448638916,
+                2165.160655975342,
+                1294.801950454712
+            ],
+            "summarization_count": 0
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": {
+        "exception_type": "AgentTimeoutError",
+        "exception_message": "Agent execution timed out after 900.0 seconds",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"/usr/lib/python3.12/asyncio/tasks.py\", line 520, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/workspace/eval/blizzard-evals/tbench-venv/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py\", line 1833, in run\n    await self._run_agent_loop(\n  File \"/workspace/eval/blizzard-evals/tbench-venv/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py\", line 1613, in _run_agent_loop\n    timeout_occurred, terminal_output = await self._execute_commands(\n                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/eval/blizzard-evals/tbench-venv/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py\", line 1429, in _execute_commands\n    await session.send_keys(\n  File \"/workspace/eval/blizzard-evals/tbench-venv/lib/python3.12/site-packages/harbor/agents/terminus_2/tmux_session.py\", line 825, in send_keys\n    await self._send_non_blocking_keys(\n  File \"/workspace/eval/blizzard-evals/tbench-venv/lib/python3.12/site-packages/harbor/agents/terminus_2/tmux_session.py\", line 785, in _send_non_blocking_keys\n    await asyncio.sleep(min_timeout_sec - elapsed_time_sec)\n  File \"/usr/lib/python3.12/asyncio/tasks.py\", line 665, in sleep\n    return await future\n           ^^^^^^^^^^^^\nasyncio.exceptions.CancelledError\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/workspace/eval/blizzard-evals/tbench-venv/lib/python3.12/site-packages/harbor/trial/trial.py\", line 784, in _run_agent_phase\n    await asyncio.wait_for(\n  File \"/usr/lib/python3.12/asyncio/tasks.py\", line 519, in wait_for\n    async with timeouts.timeout(timeout):\n  File \"/usr/lib/python3.12/asyncio/timeouts.py\", line 115, in __aexit__\n    raise TimeoutError from exc_val\nTimeoutError\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/workspace/eval/blizzard-evals/tbench-venv/lib/python3.12/site-packages/harbor/trial/single_step.py\", line 77, in _run_agent\n    await self._run_agent_phase(\n  File \"/workspace/eval/blizzard-evals/tbench-venv/lib/python3.12/site-packages/harbor/trial/trial.py\", line 793, in _run_agent_phase\n    raise AgentTimeoutError(\nharbor.trial.errors.AgentTimeoutError: Agent execution timed out after 900.0 seconds\n",
+        "occurred_at": "2026-12-01T08:32:10.511941Z",
+        "policy": {
+            "should_retry": false,
+            "should_grade": true,
+            "has_valid_reward": true
+        }
+    },
+    "started_at": "2026-12-01T08:17:06.323591Z",
+    "finished_at": "2026-12-01T08:32:26.062906Z",
+    "environment_setup": {
+        "started_at": "2026-12-01T08:17:06.328631Z",
+        "finished_at": "2026-12-01T08:17:07.802402Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-01T08:17:07.802432Z",
+        "finished_at": "2026-12-01T08:17:10.505543Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-01T08:17:10.505854Z",
+        "finished_at": "2026-12-01T08:32:10.510204Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-01T08:32:10.861008Z",
+        "finished_at": "2026-12-01T08:32:14.633041Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

@@ -1,0 +1,197 @@
+{
+    "schema_version": 1,
+    "id": "4f982205-855f-4a30-a26a-e4e82961d44b",
+    "task_name": "terminal-bench/mcmc-sampling-stan",
+    "trial_name": "mcmc-sampling-stan__gzQV7wq",
+    "trial_uri": "file:///workspace/eval/blizzard-evals/runs/zero_cool_mini/tbench21/zero_cool_mini_v1/mcmc-sampling-stan__gzQV7wq",
+    "task_id": {
+        "org": "terminal-bench",
+        "name": "mcmc-sampling-stan",
+        "ref": "sha256:443cd2b94ed797944793e97a56527a5dc0f8ad40f78ed418fe1b2e367cf22546"
+    },
+    "source": "terminal-bench/terminal-bench-2-1",
+    "task_checksum": "6fdb210250c823349d76470d9e3239817fae480378dafe759fd1867346d347cf",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "terminal-bench/mcmc-sampling-stan",
+            "ref": "sha256:443cd2b94ed797944793e97a56527a5dc0f8ad40f78ed418fe1b2e367cf22546",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "terminal-bench/terminal-bench-2-1"
+        },
+        "trial_name": "mcmc-sampling-stan__gzQV7wq",
+        "trials_dir": "/workspace/eval/blizzard-evals/runs/zero_cool_mini/tbench21/zero_cool_mini_v1",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "terminus-2",
+            "import_path": null,
+            "model_name": "hosted_vllm/zero-cool-mini",
+            "base_url": "<REDACTED_OPENAI_COMPATIBLE_ENDPOINT>",
+            "model_api_key_name": "HOSTED_VLLM_API_KEY",
+            "model_api_format": "openai_chat_completions",
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "temperature": 0.6,
+                "model_info": {
+                    "max_input_tokens": 262144,
+                    "max_output_tokens": 32768,
+                    "input_cost_per_token": 0.0,
+                    "output_cost_per_token": 0.0,
+                    "cache_creation_input_token_cost": 0.0,
+                    "cache_read_input_token_cost": 0.0
+                },
+                "llm_call_kwargs": {
+                    "top_p": 0.95,
+                    "max_tokens": 32768,
+                    "timeout": 600
+                }
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "50fbde38-8096-4105-8109-a83b90d65d11",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "terminus-2",
+        "version": "2.0.0",
+        "model_info": {
+            "name": "zero-cool-mini",
+            "provider": "hosted_vllm"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 325774,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 9025,
+        "cost_usd": null,
+        "model_usage": {
+            "zero-cool-mini": {
+                "n_input_tokens": 325774,
+                "n_cache_tokens": 0,
+                "n_output_tokens": 9025,
+                "cost_usd": null
+            }
+        },
+        "rollout_details": [],
+        "metadata": {
+            "n_episodes": 41,
+            "api_request_times_msec": [
+                975.5959510803223,
+                817.2369003295898,
+                907.4914455413818,
+                1030.8752059936523,
+                906.3222408294678,
+                471.005916595459,
+                1043.5845851898193,
+                810.8208179473877,
+                980.4482460021973,
+                796.4873313903809,
+                704.3209075927734,
+                706.1207294464111,
+                2031.8830013275146,
+                2730.8292388916016,
+                578.9105892181396,
+                729.0008068084717,
+                1227.6265621185303,
+                700.3650665283203,
+                1045.5458164215088,
+                497.0552921295166,
+                940.6585693359375,
+                792.8576469421387,
+                635.3068351745605,
+                652.6265144348145,
+                374.7096061706543,
+                918.5233116149902,
+                704.5037746429443,
+                1315.8783912658691,
+                1785.881519317627,
+                420.504093170166,
+                855.0078868865967,
+                449.63526725769043,
+                663.8004779815674,
+                662.1086597442627,
+                375.2248287200928,
+                607.7930927276611,
+                363.7406826019287,
+                368.70336532592773,
+                635.9522342681885,
+                736.1409664154053,
+                786.1332893371582
+            ],
+            "summarization_count": 0
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-01T06:48:47.157113Z",
+    "finished_at": "2026-12-01T07:22:32.368194Z",
+    "environment_setup": {
+        "started_at": "2026-12-01T06:48:47.163422Z",
+        "finished_at": "2026-12-01T06:48:48.182861Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-01T06:48:48.182890Z",
+        "finished_at": "2026-12-01T06:48:56.869980Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-01T06:48:56.870238Z",
+        "finished_at": "2026-12-01T07:10:16.015404Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-01T07:10:16.302629Z",
+        "finished_at": "2026-12-01T07:22:20.136427Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}
